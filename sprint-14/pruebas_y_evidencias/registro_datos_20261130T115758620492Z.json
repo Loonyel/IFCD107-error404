@@ -1,0 +1,61 @@
+{
+  "proyecto": "Error404 – OrientaFP Canarias",
+  "fuente": "https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias",
+  "organismo": "Gobierno de Canarias",
+  "licencia_referencia": "https://creativecommons.org/licenses/by/4.0/",
+  "condiciones": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso",
+  "licencia_catalogo": "Aviso Legal del Gobierno de Canarias",
+  "fecha_actualizacion_catalogo": "2026-11-27T12:13:16.850974",
+  "fecha_control": "2026-11-30T11:57:58.620450+00:00",
+  "modo": "descarga",
+  "archivos": [
+    {
+      "archivo": "centros.csv",
+      "bytes": 1233240,
+      "filas": 1472,
+      "columnas": 33,
+      "sha256": "00c041f31202487fdd47989a8bb140c10013de0eeb9aeca937fd5a6052721156",
+      "sha256_referencia": "00c041f31202487fdd47989a8bb140c10013de0eeb9aeca937fd5a6052721156",
+      "filas_referencia": 1472,
+      "coincide_referencia": true,
+      "url_descarga": "https://datos.canarias.es/catalogos/general/dataset/f6b15811-014b-46f7-a858-fe48b062ed05/resource/b5e08adf-841b-4ba5-a599-4339e772d792/download/centros.csv",
+      "fecha_actualizacion_recurso": "2026-11-09T12:01:15.588712"
+    },
+    {
+      "archivo": "ensenanzas-autorizadas-por-centro.csv",
+      "bytes": 6671034,
+      "filas": 14138,
+      "columnas": 22,
+      "sha256": "eb1aa8a70eb498c91ee839a0a3f1622b9ae34cf2dd47bc7378b5871b2f8fa37e",
+      "sha256_referencia": "eb1aa8a70eb498c91ee839a0a3f1622b9ae34cf2dd47bc7378b5871b2f8fa37e",
+      "filas_referencia": 14138,
+      "coincide_referencia": true,
+      "url_descarga": "https://datos.canarias.es/catalogos/general/dataset/f6b15811-014b-46f7-a858-fe48b062ed05/resource/72945ca7-176c-42de-b232-8a05d7bd5cba/download/ensenanzas-autorizadas-por-centro.csv",
+      "fecha_actualizacion_recurso": "2026-02-03T07:56:27.161420"
+    },
+    {
+      "archivo": "ensenanzas-impartidas-por-centro.csv",
+      "bytes": 3901309,
+      "filas": 18324,
+      "columnas": 11,
+      "sha256": "409f547eb31d9d36fbaf7521000beaa0a17874c4db1ead2e9b717995223ae251",
+      "sha256_referencia": "409f547eb31d9d36fbaf7521000beaa0a17874c4db1ead2e9b717995223ae251",
+      "filas_referencia": 18324,
+      "coincide_referencia": true,
+      "url_descarga": "https://datos.canarias.es/catalogos/general/dataset/f6b15811-014b-46f7-a858-fe48b062ed05/resource/674c46cf-a087-437c-8178-087c3225e483/download/ensenanzas-impartidas-por-centro.csv",
+      "fecha_actualizacion_recurso": "2025-09-02T06:24:33.787318"
+    },
+    {
+      "archivo": "servicios-complementarios-por-centro.csv",
+      "bytes": 27334,
+      "filas": 972,
+      "columnas": 5,
+      "sha256": "a85ee42f8b582ae1d5dbddf137ff1ea8d20992164c50444f1e2fe03767985b3c",
+      "sha256_referencia": "a85ee42f8b582ae1d5dbddf137ff1ea8d20992164c50444f1e2fe03767985b3c",
+      "filas_referencia": 972,
+      "coincide_referencia": true,
+      "url_descarga": "https://datos.canarias.es/catalogos/general/dataset/f6b15811-014b-46f7-a858-fe48b062ed05/resource/2d564c88-73b2-4698-bfba-ba4303cc03d2/download/servicios-complementarios-por-centro.csv",
+      "fecha_actualizacion_recurso": "2026-09-21T11:08:00.524795"
+    }
+  ]
+}
