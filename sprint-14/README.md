@@ -127,7 +127,7 @@ Convención de commits: `tipo: descripción` (`feat:`, `fix:`, `docs:`, `data:`,
 
 ## 9. Evidencias de metodología
 
-- Tablero: [Tablero Scrum del Sprint 14](sprint-14/scrum/tablero_sprint14.md) · Backlog ([backlog_y_sprints.md](sprint-14/backlog_y_sprints.md)): hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles · Planning: [Sprint Planning del Sprint 14](sprint-14/scrum/planning_sprint14.md) (fecha y validación del equipo pendientes) · Review / retro de cada sprint: [evidencias pendientes de incorporar].
+- Tablero: [Tablero Scrum del Sprint 14](scrum/tablero_sprint14.md) · Backlog ([backlog_y_sprints.md](sprint-14/backlog_y_sprints.md)): hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles · Planning: [Sprint Planning del Sprint 14](sprint-14/scrum/planning_sprint14.md) (fecha y validación del equipo pendientes) · Review / retro de cada sprint: [evidencias pendientes de incorporar].
 
 ## 10. Créditos y licencia del código
 
