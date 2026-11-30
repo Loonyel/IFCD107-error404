@@ -63,6 +63,15 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python sprint-14/descargar_datos.py --solo-verificar   # verifica las copias originales locales (1,59 s medidos)
+# Coloca los cuatro CSV originales, corpus_fp_canarias_ampliado.csv, informacion_fp_oficial.csv,
+# mapa_ensenanzas_fichas.csv, control_consolidacion.json y preguntas_desarrollo.csv en sprint-14/.
+# Abre los cuadernos con directorio de trabajo sprint-14/ (en Colab, sube esos archivos al entorno).
+# El script no reconstruye las fichas ampliadas; usa las copias consolidadas y las evidencias de revisión.
+# después, ejecuta los cuadernos en orden: sprint-14/01_eda.ipynb, sprint-14/02_baseline.ipynb,
+# sprint-15/03_modelos.ipynb y sprint-16/notebooks/04_evaluacion.ipynb
+```
+
+Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. \[Tiempo total del proyecto pendiente\]. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
 ### Prueba de descarga en directo (30/11/2026)
 
 Ejecutamos el script `descargar_datos.py` desde Google Colab utilizando una carpeta vacía.
@@ -78,15 +87,6 @@ Ejecutamos el script `descargar_datos.py` desde Google Colab utilizando una carp
 **Tiempo real de descarga y verificación:** 3,532 segundos.
 
 La ejecución finalizó sin errores y generó un registro JSON como evidencia de reproducibilidad.
-# Coloca los cuatro CSV originales, corpus_fp_canarias_ampliado.csv, informacion_fp_oficial.csv,
-# mapa_ensenanzas_fichas.csv, control_consolidacion.json y preguntas_desarrollo.csv en sprint-14/.
-# Abre los cuadernos con directorio de trabajo sprint-14/ (en Colab, sube esos archivos al entorno).
-# El script no reconstruye las fichas ampliadas; usa las copias consolidadas y las evidencias de revisión.
-# después, ejecuta los cuadernos en orden: sprint-14/01_eda.ipynb, sprint-14/02_baseline.ipynb,
-# sprint-15/03_modelos.ipynb y sprint-16/notebooks/04_evaluacion.ipynb
-```
-
-Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. \[Tiempo total del proyecto pendiente\]. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
 
 ## 5. Cómo lanzar el demostrador
 
