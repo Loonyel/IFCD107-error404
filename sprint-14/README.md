@@ -63,7 +63,39 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python sprint-14/descargar_datos.py --solo-verificar   # verifica las copias originales locales (1,59 s medidos)
-# Si faltan los CSV originales: python sprint-14/descargar_datos.py (descarga en directo pendiente de prueba; tiempo no medido)
+### Prueba de descarga en directo (30/11/2026)
+
+Ejecutamos el script `descargar_datos.py` desde Google Colab
+utilizando una carpeta vacía para comprobar la reproducibilidad
+de la descarga de los datos originales del Gobierno de Canarias.
+
+| Archivo | Número de filas | SHA-256 |
+|---|---:|---|
+| `centros.csv` | 1.472 | Correcto |
+| `ensenanzas-autorizadas-por-centro.csv` | 14.138 | Correcto |
+| `ensenanzas-impartidas-por-centro.csv` | 18.324 | Correcto |
+| `servicios-complementarios-por-centro.csv` | 972 | Correcto |
+| **Total** | **34.906** | **4/4 correctos** |
+
+**Resultados de la ejecución:**
+
+- Entorno: Google Colab.
+- Fecha: 30/11/2026.
+- Archivos descargados: 4 de 4.
+- Tiempo real de descarga y verificación: **3,532 segundos**.
+- Errores de ejecución: 0.
+- Integridad de los archivos: 100 %.
+
+La ejecución finalizó correctamente y generó el registro
+`registro_datos_20261130T115758620492Z.json` como evidencia
+de reproducibilidad.
+
+Con esta prueba comprobamos que podemos descargar los cuatro
+archivos originales desde cero y verificar su integridad
+mediante las huellas SHA-256.
+
+El tiempo de descarga en directo es independiente del tiempo
+total de ejecución con datos locales (13,64 segundos).
 # Coloca los cuatro CSV originales, corpus_fp_canarias_ampliado.csv, informacion_fp_oficial.csv,
 # mapa_ensenanzas_fichas.csv, control_consolidacion.json y preguntas_desarrollo.csv en sprint-14/.
 # Abre los cuadernos con directorio de trabajo sprint-14/ (en Colab, sube esos archivos al entorno).
