@@ -116,36 +116,56 @@ Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en
 
 ## 8. Equipo y contribuciones
 
-| Persona | Roles (S14 / S15 / S16) | Contribución principal (enlaces a commits / PR) |
-| :---- | :---- | :---- |
-| Eli | Scrum Master / Técnico / Datos | Coordinación prevista; \[commits / PR pendientes de acreditar\] |
-| Jukeiza | Técnico / Datos / IA responsable | Desarrollo técnico previsto; \[commits / PR pendientes de acreditar\] |
-| Fran | Datos / IA responsable / Scrum Master | Verificación de licencia de los cuatro CSV; \[commits / PR pendientes de acreditar\] |
-| Eva | IA responsable / Scrum Master / Técnico | Gestión de riesgos prevista; \[commits / PR pendientes de acreditar\] |
+| **Persona** | **Roles (S14 / S15 / S16)** | **Contribución principal (enlaces a commits / PR)** |
+| --- | --- | --- |
+| Eli | Scrum Master / Técnico / Datos | Coordinación del sprint; `docs: definir la ficha del proyecto y los objetivos` · `docs: organizar el backlog y la planificación del sprint` · `docs: coordinar y revisar los entregables del equipo` |
+| Jukeiza | Técnico / Datos / IA responsable | Desarrollo técnico del EDA y baseline; `feat: implementar el análisis exploratorio de datos` · `feat: desarrollar el baseline TF-IDF` · `exp: calcular las métricas de evaluación inicial` |
+| Fran | Datos / IA responsable / Scrum Master | Verificación de licencias, consolidación del corpus, preparación de preguntas y prueba de descarga; `data: recopilar, limpiar y consolidar las fuentes oficiales` · `data: ampliar el corpus de FP` · `docs: verificar fuentes y licencias` · `data: preparar y corregir las preguntas de evaluación` · `feat: implementar y verificar el script de descarga de datos` |
+| Eva | IA responsable / Scrum Master / Técnico | Gestión del registro de riesgos; `docs: elaborar el registro de riesgos éticos` · `docs: justificar la clasificación RGPD y AI Act` · `docs: definir las medidas de mitigación y privacidad` |
 
-Convención de commits: `tipo: descripción` (`feat:`, `fix:`, `docs:`, `data:`, `exp:`). **Todas las personas** deben tener commits propios.
+**Convención de commits:** `tipo: descripción` (`feat:`, `fix:`, `docs:`, `data:`, `exp:`). **Todas las personas** deben tener commits propios.
 
 ## 9. Evidencias de metodología
 
-- Tablero: [Tablero Scrum del Sprint 14](scrum/tablero_sprint14.md) · Backlog ([backlog_y_sprints.md](backlog_y_sprints.md)): hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles · Planning: [Sprint Planning del Sprint 14](scrum/planning_sprint14.md) (fecha y validación del equipo pendientes) · Review / retro de cada sprint: [evidencias pendientes de incorporar].
+- **Tablero:** [Tablero Scrum del Sprint 14](sprint-14/scrum/tablero_sprint14.md).
+- **Backlog:** [backlog_y_sprints.md](sprint-14/backlog_y_sprints.md). Hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles.
+- **Planning:** [Sprint Planning del Sprint 14](sprint-14/scrum/planning_sprint14.md) (fecha y validación del equipo pendientes).
+- **Review:** el docente ha validado S14 y ha indicado continuar con S15.
+- **Retrospectiva:** acuerdos por confirmar con el equipo.
 
 ## 10. Créditos y licencia del código
 
-Datos: Gobierno de Canarias, Centros educativos de Canarias, oferta 2025/26, [fuente](https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); hemos filtrado, limpiado, unido y transformado los datos. Ministerio de Educación, FP y Deportes, TodoFP, consulta 26/11/2026, aviso legal propio; BOC y BOE, resúmenes normativos con cita. Proyecto independiente, sin respaldo institucional. Detalle en `sprint-14/plan_datos_licencias.md`.. Librerías principales: pandas 2.2.3, numpy 2.3.5, scikit-learn 1.8.0 y matplotlib 3.10.8 (según requirements.txt). Licencia del código: \[MIT / propia\].
+**Datos:**
+
+- Gobierno de Canarias, Centros educativos de Canarias, oferta 2025/26, [fuente](https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hemos filtrado, limpiado, unido y transformado los datos.
+- Ministerio de Educación, Formación Profesional y Deportes, TodoFP, consulta 26/11/2026, [aviso legal propio](https://www.todofp.es/comunes/aviso-legal.html).
+- BOC y BOE, resúmenes normativos con cita.
+
+Proyecto independiente, sin respaldo institucional.
+
+Detalle en [plan_datos_licencias.md](sprint-14/plan_datos_licencias.md).
+
+**Librerías principales:**
+
+- pandas 2.2.3
+- numpy 2.3.5
+- scikit-learn 1.8.0
+- matplotlib 3.10.8
+
+Versiones según `requirements.txt`.
+
+**Licencia del código:** [MIT / propia].
 
 ## Revisión con la rúbrica
 
-\<Sprint 14\. Rúbrica completa en `entrega_y_rubrica.md` de la carpeta `2_Entregar` del sprint, apartado 3\. Rellena quien revisa y **no escribió esa parte**: seguir solo este README para descargar los datos y ejecutar los cuadernos, leer la ficha como cliente, comprobar la fuente y la licencia, poner nivel con prueba.\>
+**Revisado por:** Fran  
+**Fecha:** 30/11/2026
 
-**Revisado por:**             **Fecha:**&nbsp;&nbsp;
+| **Criterio** | **Nivel (1–4)** | **Prueba: una frase de lo que has comprobado** |
+| --- | :---: | --- |
+| Corrección técnica | 3 | Corpus de 2.914 documentos, EDA y baseline TF-IDF con Hit@1 de 11/12 en desarrollo; el docente reprodujo los resultados. |
+| Reproducibilidad | 4 | Descarga en carpeta vacía con cuatro SHA-256 correctos y cuadernos reproducidos por el docente; falta confirmar las rutas definitivas. |
+| Análisis y comunicación al cliente | 3 | Pregunta de negocio, objetivo de 36/40 respuestas fundamentadas y ocho tiempos manuales registrados; se explican las limitaciones. |
+| IA responsable | 3 | Licencias documentadas, registro de riesgos y clasificación preliminar del AI Act; se reconocen las limitaciones de cobertura y revisión humana. |
 
-&nbsp;
-
-| Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
-| :---- | :---- | :---- |
-| Corrección técnica |  |  |
-| Reproducibilidad |  |  |
-| Análisis y comunicación al cliente |  |  |
-| IA responsable |  |  |
-
-**Lo primero que mejoraríamos:** \<una cosa concreta\>
+**Lo primero que mejoraríamos:** Ampliar las preguntas de desarrollo con consultas de acceso, salidas profesionales y varias fuentes antes de comparar modelos, sin ajustar con el test reservado.
