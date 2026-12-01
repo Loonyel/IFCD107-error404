@@ -1,4 +1,4 @@
-# OrientaFPCanarias · Error404
+# OrientaFP Canarias · Error404
 
 **Brief:** 3 Asistente FP · **Curso:** IFCD107 · Especialista en IA · **Defensa:** día 2 del Sprint 17
 
