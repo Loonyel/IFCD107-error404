@@ -149,9 +149,9 @@ Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en
 
 ## 9. Evidencias de metodología
 
-- **Tablero:** [Tablero Scrum del Sprint 14](sprint-14/scrum/tablero_sprint14.md).
-- **Backlog:** [backlog_y_sprints.md](sprint-14/backlog_y_sprints.md). Hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles.
-- **Planning:** [Sprint Planning del Sprint 14](sprint-14/scrum/planning_sprint14.md).
+- **Tablero:** Tablero Scrum del Sprint 14.
+- **Backlog:** backlog_y_sprints.md. Hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles.
+- **Planning:** Sprint Planning del Sprint 14.
 - **Review:** el docente ha validado S14 y ha indicado continuar con S15.
 - **Retrospectiva:**
 
@@ -165,7 +165,7 @@ Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en
 
 Proyecto independiente, sin respaldo institucional.
 
-Detalle en [plan_datos_licencias.md](sprint-14/plan_datos_licencias.md).
+Detalle en plan_datos_licencias.md.
 
 **Librerías principales:**
 
