@@ -182,7 +182,8 @@ Versiones de S14 según `requirements.txt`.
 
 ## Revisión con la rúbrica
 
-**Revisado por:** Jukeiza  · **Fecha:** 03/12/2026
+**Revisado por:** Jukeiza
+**Fecha:** 03/12/2026
 
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 | :---- | :---- | :---- |
