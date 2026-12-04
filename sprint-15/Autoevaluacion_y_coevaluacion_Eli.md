@@ -24,12 +24,12 @@
 | Criterio | Mi puntuación (1–4) | Por qué (una frase) | Qué haría para subir un punto |
 | :---- | :---- | :---- | :---- |
 | Corrección técnica | 4 | He comparado diferentes modelos, ajustado hiperparámetros, comprobado fugas y evaluado el candidato sobre el test.&nbsp; | Nada |
-| Reproducibilidad | 3 | He registrado las versiones, semillas, hashes, parámetros, métricas y tiempos de todos los experimentos.&nbsp; | Comprobaría la reproducibilidad desde otro entorno de ejecución.&nbsp; |
+| Reproducibilidad | 3 | He registrado las versiones, semillas, hashes, parámetros, métricas y tiempos de todos los experimentos.&nbsp; | Guardaría el listado completo de dependencias instaladas en Windows, donde ya se reprodujeron las 69 mediciones.&nbsp; |
 | Análisis y comunicación al cliente | 4 | He justificado la elección de BM25 teniendo en cuenta su rendimiento, coste, explicabilidad y limitaciones.&nbsp; | Nada |
 | IA responsable | 3 | He utilizado IA como herramienta de apoyo y he contrastado los resultados mediante ejecuciones reales.&nbsp; | Profundizaría en el análisis de los errores. |
 
 - **Lo que más me costó fue** comparar los diferentes modelos y ajustar sus hiperparámetros, **porque** tuve que valorar tanto las métricas obtenidas como los tiempos de ejecución y comprobar que un modelo más complejo no siempre ofrece mejores resultados.&nbsp;&nbsp;  
-- **He usado IA para** apoyarme en la implementación de los modelos, resolver errores de código e interpretar los resultados, **y lo que he comprobado a mano es** la ejecución de los experimentos en Colab, las métricas obtenidas, el registro de experimentos y los archivos&nbsp;
+- **He usado IA para** apoyarme en la implementación de los modelos, resolver errores de código e interpretar los resultados, **y lo que he comprobado a mano es** la ejecución de los experimentos en Colab, las métricas obtenidas, el registro de experimentos y los archivos generados.&nbsp;
 
 ## 2\. Coevaluación (durante la review, unos 10 minutos)
 
@@ -40,17 +40,17 @@
 | Entregable (nómbralo) | ¿Está y se entiende? | Comentario breve |
 | :---- | :---- | :---- |
 | Notebook de comparación de modelos (`03_modelos.ipynb`)&nbsp; | ✔ | El notebook recoge las pruebas de distintos modelos, entre ellos TF-IDF y BM25. Se pueden consultar los resultados y entender cómo se ha llegado a la elección final. |
-| Registro de experimentos (`registro.csv`)&nbsp; | ✔ | Se recogen 49 registros con información sobre las pruebas, sus resultados, parámetros y tiempos. También aparecen identificadas las contribuciones de los integrantes del equipo |
-| Modelo final y explicación (`modelo_candidato.joblib` y `explicacion_modelo.png`)&nbsp; | ✔ | Se incluye el archivo del modelo seleccionado una representación gráfica que ayuda a comprender qué características tienen mayor influencia en sus resultados |
+| Registro de experimentos (`registro.csv`)&nbsp; | ✔ | Se recogen 69 registros con información sobre las pruebas, sus resultados, parámetros y tiempos. También aparecen identificadas las contribuciones de los integrantes del equipo |
+| Modelo final y explicación (`modelo_candidato.joblib` y `explicacion_modelo.png`)&nbsp; | ✔ | Se incluye el archivo del modelo seleccionado y una representación gráfica que ayuda a comprender qué características tienen mayor influencia en sus resultados |
 
 **Puntuación (1–4)** de quien revisa:
 
 | Criterio | Puntuación | Comentario breve |
 | :---- | :---- | :---- |
 | Corrección técnica | 3 | Ha colaborado en las pruebas del modelo base y BM25, comprobando su funcionamiento y anotando los resultados obtenidos. |
-| Reproducibilidad | 4 | Ha colaborado en las pruebas del modelo base y BM25, comprobando su funcionamiento y anotando los resultados obtenidos. |
+| Reproducibilidad | 4 | Sus pruebas del modelo base y BM25 están identificadas en el registro, con semilla, parámetros y resultados que permiten repetirlas. |
 | Análisis y comunicación al cliente | 3 | La documentación permite conocer los motivos de la selección del modelo, aunque sería conveniente explicar algunos conceptos técnicos de una manera más fácil de entender para el cliente. |
-| IA responsable | 3 | Ha empleado la IA para facilitar algunas tareas de programación y redacción, revisando posteriormente los archivos y comprobando que los resultados fueran correctos. |
+| IA responsable | 3 | Ha empleado la IA para facilitar algunas tareas de programación y redacción, revisando posteriormente los archivos |
 
 - **Lo que está muy bien:** Ha realizado un buen trabajo con las pruebas del modelo base y BM25. También es positivo que haya prestado atención a la organización de los datos, al registro de los experimentos y a comprobar que los resultados se mantienen al ejecutar el proyecto en diferentes entornos.  
 - **Lo que cambiaríamos, y por qué:**  Intentaríamos mejorar la forma de presentar los resultados para que cualquier cliente pueda comprenderlos sin necesidad de conocimientos técnicos. También sería interesante revisar con más detalle los posibles errores y sesgos de los datos para detectar aspectos que puedan afectar al funcionamiento del modelo.
