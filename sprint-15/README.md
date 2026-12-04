@@ -13,13 +13,13 @@
 | Modelo | Métrica principal (validación) | Métrica en test | Tiempo | Notas |
 | :---- | :---- | :---- | :---- | :---- |
 | Baseline (TF-IDF \+ coseno) | Hit@1: 11/12 (91,67 %) | Hit@1: 13/28 (46,43 %); Hit@5: 19/28 (67,86 %) | 3,82 s (cuaderno completo, Linux) | Corpus de 2.914 documentos; 12 preguntas sin respuesta/adversariales no evaluables como respuestas por el recuperador. Test ya consultado: reservar otro independiente si se usa para mejorar el modelo. |
-| Baseline S15 (TF-IDF \+ coseno) | Hit@1: 72,73 %; Hit@5: 86,36 % | No evaluado (solo validación) | 0,90 s | Misma partición ampliada. |
-| TF-IDF (1,2) | Hit@1: 81,82 %; Hit@5: 90,91 % | No evaluado (solo validación) | 1,19 s | N-gramas. |
-| Híbrido TF-IDF \+ BM25 (25/75) | Hit@1: 86,36 %; Hit@5: 95,45 % | No evaluado (solo validación) | 3,66 s | Combina puntuaciones. |
-| MiniLM multilingüe (128 tokens) | Hit@1: 18,18 %; Hit@5: 45,45 % | No evaluado (solo validación) | 367,90 s | Texto completo. |
-| MiniLM limpio con ubicación | Hit@1: 40,91 %; Hit@5: 68,18 % | No evaluado (solo validación) | 133,31 s | Estudio, Titulación, Centro, Municipio e Isla. |
-| MiniLM limpio reducido | Hit@1: 50,00 %; Hit@5: 77,27 % | No evaluado (solo validación) | 107,77 s | Estudio, Titulación y Centro. |
-| **Candidato final: BM25** | Hit@1: 90,91 %; Hit@5: 95,45 %; Completa@5: 90,91 % | Hit@1: 53,57 %; Hit@5: 82,14 %; Completa@5: 71,43 % | 1,14 s | k1=1,5; b=0,75. Seleccionado con desarrollo. |
+| Baseline S15 (TF-IDF \+ coseno) | Hit@1: 72,73 %; Hit@5: 86,36 % | No evaluado (solo validación) | 1,15 s | Misma partición ampliada. |
+| TF-IDF (1,2) | Hit@1: 81,82 %; Hit@5: 90,91 % | No evaluado (solo validación) | 1,20 s | N-gramas. |
+| Híbrido TF-IDF \+ BM25 (25/75) | Hit@1: 86,36 %; Hit@5: 95,45 % | No evaluado (solo validación) | 2,28 s | Combina puntuaciones. |
+| MiniLM multilingüe (128 tokens) | Hit@1: 18,18 %; Hit@5: 45,45 % | No evaluado (solo validación) | 407,51 s | Texto completo. |
+| MiniLM limpio con ubicación | Hit@1: 40,91 %; Hit@5: 68,18 % | No evaluado (solo validación) | 145,61 s | Estudio, Titulación, Centro, Municipio e Isla. |
+| MiniLM limpio reducido | Hit@1: 50,00 %; Hit@5: 77,27 % | No evaluado (solo validación) | 119,54 s | Estudio, Titulación y Centro. |
+| **Candidato final: BM25** | Hit@1: 90,91 %; Hit@5: 95,45 %; Completa@5: 90,91 % | Hit@1: 53,57 %; Hit@5: 82,14 %; Completa@5: 71,43 % | 1,03 s | k1=1,5; b=0,75. Seleccionado con desarrollo. |
 
 En S15 ampliamos desarrollo a 24 preguntas (22 evaluables). El registro original tiene 35 filas: 14 ejecuciones medidas con Hit@1 y Hit@5 (28 filas) y 7 ablaciones (7 filas); en total, 21 pruebas distintas. Añadimos 10 mediciones bootstrap y cuatro filas de dos configuraciones MiniLM: 49 filas antes de V4. Añadimos 20 mediciones de ablación de oferta: 69 filas finales. Los tiempos dependen de la máquina y no equivalen a latencia por consulta; las variantes limpias no incluyen la carga del encoder.
 
@@ -36,8 +36,8 @@ La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar E
 ## 3\. Estructura del repositorio
 
 ```
-.                              # raíz del repositorio del equipo (ifcd107-equipo-…)
-├── README.md                  # este archivo (la puerta de entrada)
+.                              # raíz del repositorio IFCD107-error404
+├── README.md                  # puerta de entrada del proyecto
 ├── requirements.txt           # versiones fijas
 ├── sprint-14/                 # definición y punto de partida
 │   ├── ficha_proyecto.md
@@ -46,11 +46,25 @@ La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar E
 │   ├── 02_baseline.ipynb
 │   ├── backlog_y_sprints.md
 │   ├── riesgos_eticos.md
-│   ├── descargar_datos.py     # solo si no subís los datos
+│   ├── descargar_datos.py     # descarga y verificación
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── preguntas_desarrollo.csv  # 12 preguntas
+│   ├── set_preguntas.csv
+│   ├── archivos_necesarios/
+│   │   ├── centros.csv
+│   │   ├── ensenanzas-autorizadas-por-centro.csv
+│   │   ├── ensenanzas-impartidas-por-centro.csv
+│   │   ├── servicios-complementarios-por-centro.csv
+│   │   ├── corpus_fp_canarias_ampliado.csv
+│   │   ├── informacion_fp_oficial.csv
+│   │   ├── mapa_ensenanzas_fichas.csv
+│   │   └── control_consolidacion.json
 │   └── scrum/
 │       ├── tablero_sprint14.md
 │       └── planning_sprint14.md
 ├── sprint-15/                 # experimentos
+│   ├── README.md
 │   ├── registro.csv           # registro de experimentos
 │   ├── 03_modelos.ipynb
 │   ├── justificacion_candidato.md
@@ -63,7 +77,7 @@ La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar E
 │   ├── recuperacion_por_tipo.png
 │   ├── evidencias/            # ejecución V4 en Windows
 ├── sprint-16/                 # entrega final
-│   ├── README.md              # versión final de este README
+│   ├── README.md              # documentación final prevista
 │   ├── notebooks/04_evaluacion.ipynb
 │   ├── demostrador/           # logica.py, app.py, tests/, requirements.txt
 │   └── docs/                  # memoria_tecnica.pdf, model_card.md, riesgos_eticos.md, demo.mp4 (si pesa poco)
@@ -80,24 +94,33 @@ La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar E
 ```sh
 git clone https://github.com/Loonyel/IFCD107-error404.git
 cd IFCD107-error404
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python sprint-14/descargar_datos.py --solo-verificar   # verifica las copias originales locales (1,59 s medidos)
-# Coloca los cuatro CSV originales, corpus_fp_canarias_ampliado.csv, informacion_fp_oficial.csv,
-# mapa_ensenanzas_fichas.csv, control_consolidacion.json y preguntas_desarrollo.csv en sprint-14/.
-# Abre los cuadernos con directorio de trabajo sprint-14/ (en Colab, sube esos archivos al entorno).
-# El script no reconstruye las fichas ampliadas; usa las copias consolidadas y las evidencias de revisión.
-# después, ejecuta los cuadernos en orden: sprint-14/01_eda.ipynb, sprint-14/02_baseline.ipynb,
-# sprint-15/03_modelos.ipynb (ver instrucciones de S15 abajo).
-# sprint-16/notebooks/04_evaluacion.ipynb cuando esté disponible.
+python -m venv .venv-s14
+source .venv-s14/bin/activate          # Windows: .venv-s14\Scripts\activate
+python -m pip install -r sprint-14/requirements.txt
+python sprint-14/descargar_datos.py --solo-verificar
+# Abre sprint-14/01_eda.ipynb y después sprint-14/02_baseline.ipynb
+# Selecciona el entorno .venv-s14 como kernel y ejecuta todas las celdas.
 ```
+
+Los cuatro CSV originales y los cuatro archivos consolidados están en `sprint-14/archivos_necesarios/`. Las preguntas de desarrollo y test están en `sprint-14/`. El script verifica por defecto los CSV originales de `archivos_necesarios/`; no reconstruye las fichas consolidadas.
+
+**En Colab:** abre los cuadernos desde GitHub, inicia un entorno limpio e instala las versiones de S14 con `%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-14/requirements.txt`. Reinicia la sesión si la instalación lo requiere y ejecuta todas las celdas en orden (EDA y baseline). Los cuadernos buscan los archivos locales y descargan los que falten desde [el repositorio de S14](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-14), sin subida manual. El 04/12/2026 ejecutamos ambos cuadernos corregidos en Colab. La prueba integral desde un clon limpio es una comprobación distinta.
+
 
 Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
 
 ### Reproducción del Sprint 15
 
-Instalamos las dependencias de S15 desde `requirements.txt` de la raíz (copia de `sprint-15/requirements.txt`), en un entorno separado del S14. Abrimos `sprint-15/03_modelos.ipynb` con directorio de trabajo `sprint-15/` y ejecutamos todas las celdas. En Colab el cuaderno descarga automáticamente los CSV si no los encuentra localmente. Busca en el directorio actual, `archivos_necesarios/` y `../sprint-14/`. La fuente remota es [archivos\_necesarios](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-15/archivos_necesarios). Conservamos las 12 preguntas originales de S14 y usamos 24 en S15.
+Desde la raíz del clon, creamos un entorno separado del S14:
+
+```sh
+deactivate
+python -m venv .venv-s15
+source .venv-s15/bin/activate          # Windows: .venv-s15\Scripts\activate
+python -m pip install -r sprint-15/requirements.txt
+```
+
+En Colab usamos una sesión limpia e instalamos las dependencias con `%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-15/requirements.txt`; reiniciamos la sesión si es necesario. Abrimos `sprint-15/03_modelos.ipynb` con directorio de trabajo `sprint-15/` y ejecutamos todas las celdas. En Colab el cuaderno descarga automáticamente los CSV si no los encuentra localmente. Busca en el directorio actual, `archivos_necesarios/` y `../sprint-14/`. La fuente remota es [archivos\_necesarios](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-15/archivos_necesarios). Conservamos las 12 preguntas originales de S14 y usamos 24 en S15.
 
 | Archivo de entrada | SHA-256 |
 | :---- | :---- |
@@ -107,7 +130,7 @@ Instalamos las dependencias de S15 desde `requirements.txt` de la raíz (copia d
 
 Para reproducir los experimentos usamos una copia de trabajo, sin sobrescribir los entregables definitivos. Los responsables se definen en una configuración inicial sin entradas por teclado. MiniLM requiere descargar sus pesos en la primera ejecución. El docente reprodujo las 35 filas originales; la ejecución corregida se realizó en Colab. También ejecutamos el cuaderno en Windows mediante Visual Studio Code y comparamos los resultados con Colab. El registro se reinicia al ejecutar desde el principio. Para revisar el candidato ya evaluado conservamos `metadatos.json` y `modelo_candidato.joblib`; no repetimos el test para ajustar el modelo. Las ablaciones complementarias y las diez ablaciones de oferta se realizan únicamente sobre desarrollo.
 
-**Tiempo medido en S15:** 791.52 s en las 14 ejecuciones originales, 3.35 s en las siete ablaciones y 241,08 s en las dos variantes limpias. Sumamos cada ejecución una sola vez; no es el tiempo total del cuaderno.
+**Tiempo medido en S15 (Colab V4, 04/12/2026):** 879,36 s en las 14 ejecuciones originales, 2,97 s en las siete ablaciones y 265,15 s en las dos variantes limpias. Sumamos cada ejecución una sola vez; no es el tiempo total del cuaderno.
 
 ### Reproducibilidad en dos entornos (03/12/2026, ejecución histórica)
 
@@ -126,10 +149,10 @@ Comparamos los cuadernos ejecutados y los registros de Google Colab y Visual Stu
 
 | Prueba MiniLM | Colab | Windows |
 | :---- | ----: | ----: |
-| 128 tokens | 367,90 s | 94,03 s |
+| 128 tokens | 407,51 s | 94,03 s |
 | 256 tokens | 407,15 s | 110,97 s |
-| Texto limpio con ubicación | 133,31 s | 35,27 s |
-| Texto limpio reducido | 107,77 s | 22,02 s |
+| Texto limpio con ubicación | 145,61 s | 35,27 s |
+| Texto limpio reducido | 119,54 s | 22,02 s |
 
 Los tiempos dependen del equipo y de la carga del modelo. La coincidencia de resultados con versiones distintas aporta evidencia de reproducibilidad, pero no demuestra una instalación limpia de todas las versiones fijadas en requirements.txt. Las evidencias con esos nombres se actualizaron posteriormente a V4; conservamos el registro de Colab y el modelo candidato.
 
@@ -162,9 +185,9 @@ Se abre en [http\://localhost:8501](http://localhost:8501). **Plan B:** vídeo e
 
 | Conjunto | Fuente | Licencia | ¿Incluido en el repo? |
 | :---- | :---- | :---- | :---- |
-| Cuatro CSV originales: centros, enseñanzas autorizadas, impartidas y servicios complementarios | [Gobierno de Canarias](https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y [condiciones del portal](https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso) | Incluidos en ZIP local; |
-| Fichas TodoFP | [TodoFP](https://www.todofp.es/que-estudiar/familias-profesionales.html) | [Aviso legal propio](https://www.todofp.es/comunes/aviso-legal.html); redistribución sujeta a sus condiciones | Incluidas en corpus local;&nbsp; |
-| Normativa FP Adaptada y cualificaciones | [BOC](https://www.gobiernodecanarias.org/boc/2025/046/918.html) y [BOE](https://www.boe.es/) | Resúmenes propios de textos normativos con cita; no se atribuye CC BY automáticamente | Incluidos en corpus local; |
+| Cuatro CSV originales: centros, enseñanzas autorizadas, impartidas y servicios complementarios | [Gobierno de Canarias](https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y [condiciones del portal](https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso) | Sí, en `sprint-14/archivos_necesarios/`. |
+| Fichas TodoFP | [TodoFP](https://www.todofp.es/que-estudiar/familias-profesionales.html) | [Aviso legal propio](https://www.todofp.es/comunes/aviso-legal.html); redistribución sujeta a sus condiciones | Incluidas en el corpus del repositorio. |
+| Normativa FP Adaptada y cualificaciones | [BOC](https://www.gobiernodecanarias.org/boc/2025/046/918.html) y [BOE](https://www.boe.es/) | Resúmenes propios de textos normativos con cita; no se atribuye CC BY automáticamente | Incluidos en el corpus del repositorio. |
 
 **No hay datos personales** **en el repositorio:** No podemos afirmar su ausencia en todos los archivos. Los CSV originales pueden contener contactos o titulares identificables; excluimos contactos innecesarios del corpus y no solicitaremos ni persistiremos datos personales de usuarios.
 
@@ -204,7 +227,7 @@ Se abre en [http\://localhost:8501](http://localhost:8501). **Plan B:** vídeo e
 
 Proyecto independiente, sin respaldo institucional.
 
-Detalle en [plan\_datos\_licencias.md](http://sprint-14/plan_datos_licencias.md).
+Detalle en [plan\_datos\_licencias.md](../sprint-14/plan_datos_licencias.md).
 
 **Librerías principales:**
 
@@ -257,7 +280,7 @@ Propuesta de actualización de la valoración original a partir de las nuevas ev
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 | :---- | :---- | :---- |
 | Corrección técnica | 4 | Hemos comparado los modelos en la misma partición, realizado siete ablaciones complementarias y diez ablaciones de oferta con Hit@1 y Hit@5, calculado intervalos bootstrap y probado dos variantes de MiniLM con texto limpio. |
-| Reproducibilidad | 4 | Hemos ejecutado las 24 celdas de código en Colab y Windows sin errores registrados y comprobado que coinciden las métricas y desviaciones de las 49 filas, las huellas del corpus y las tres métricas de test. V4 añade 20 mediciones y reproduce las 69 filas en Colab y Windows, con 26 celdas sin salidas de error en ambos entornos. |
+| Reproducibilidad | 3 | Hemos ejecutado las 24 celdas de código en Colab y Windows sin errores registrados y comprobado que coinciden las métricas y desviaciones de las 49 filas, las huellas del corpus y las tres métricas de test. V4 añade 20 mediciones y reproduce las 69 filas en Colab y Windows, con 26 celdas sin salidas de error en ambos entornos. La prueba integral desde un clon limpio aún no se ha realizado. |
 | Análisis y comunicación al cliente | 4 | Hemos justificado la elección de BM25 considerando su rendimiento, coste y explicabilidad, contrastando nuestra hipótesis mediante ablaciones, bootstrap, limpieza del texto y el análisis de la caída en test. |
 | IA responsable | 3 | Hemos documentado el uso de IA como herramienta de apoyo, comprobado los resultados mediante ejecuciones reales y analizado las limitaciones del modelo.&nbsp; |
 
