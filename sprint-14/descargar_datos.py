@@ -47,7 +47,7 @@ def verificar(nombre, datos):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--destino', type=Path, default=Path(__file__).resolve().parent)
+    p.add_argument('--destino', type=Path, default=Path(__file__).resolve().parent / 'archivos_necesarios')
     p.add_argument('--solo-verificar', action='store_true', help='Comprueba copias locales sin conexión')
     p.add_argument('--aceptar-version-nueva', action='store_true', help='Permite descargar datos distintos a la referencia en una carpeta nueva')
     args = p.parse_args()
