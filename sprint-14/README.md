@@ -22,8 +22,8 @@
 ## 3. Estructura del repositorio
 
 ```
-.                              # raíz del repositorio del equipo (ifcd107-equipo-…)
-├── README.md                  # este archivo (la puerta de entrada)
+.                              # raíz del repositorio IFCD107-error404
+├── README.md                  # puerta de entrada del proyecto
 ├── requirements.txt           # versiones fijas
 ├── sprint-14/                 # definición y punto de partida
 │   ├── ficha_proyecto.md
@@ -32,17 +32,33 @@
 │   ├── 02_baseline.ipynb
 │   ├── backlog_y_sprints.md
 │   ├── riesgos_eticos.md
-│   ├── descargar_datos.py     # solo si no subís los datos
+│   ├── descargar_datos.py     # descarga y verificación
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── preguntas_desarrollo.csv  # 12 preguntas
+│   ├── set_preguntas.csv
+│   ├── archivos_necesarios/
+│   │   ├── centros.csv
+│   │   ├── ensenanzas-autorizadas-por-centro.csv
+│   │   ├── ensenanzas-impartidas-por-centro.csv
+│   │   ├── servicios-complementarios-por-centro.csv
+│   │   ├── corpus_fp_canarias_ampliado.csv
+│   │   ├── informacion_fp_oficial.csv
+│   │   ├── mapa_ensenanzas_fichas.csv
+│   │   └── control_consolidacion.json
 │   └── scrum/
 │       ├── tablero_sprint14.md
 │       └── planning_sprint14.md
 ├── sprint-15/                 # experimentos
+│   ├── README.md
 │   ├── registro.csv           # registro de experimentos
 │   ├── 03_modelos.ipynb
 │   ├── justificacion_candidato.md
+│   ├── requirements.txt
+│   ├── archivos_necesarios/  # corpus y preguntas de S15
 │   ├── modelo_candidato.joblib, metadatos.json, explicacion_modelo.png
 ├── sprint-16/                 # entrega final
-│   ├── README.md              # versión final de este README
+│   ├── README.md              # documentación final prevista
 │   ├── notebooks/04_evaluacion.ipynb
 │   ├── demostrador/           # logica.py, app.py, tests/, requirements.txt
 │   └── docs/                  # memoria_tecnica.pdf, model_card.md, riesgos_eticos.md, demo.mp4 (si pesa poco)
@@ -54,24 +70,25 @@
 
 ## 4. Cómo reproducirlo (pasos exactos)
 
-**Requisitos:** Python 3.13.5 (registrada en los cuadernos ejecutados) · Linux (entorno de ejecución de los cuadernos) · GPU: no para el baseline; \[candidato pendiente\]
+**Requisitos:** Python 3.13.5 (registrada en los cuadernos ejecutados) · Linux (entorno de ejecución de los cuadernos) · GPU: no para el baseline
 
 ```sh
-git clone [url-del-repositorio]
-cd [carpeta]
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python sprint-14/descargar_datos.py --solo-verificar   # verifica las copias originales locales (1,59 s medidos)
-# Coloca los cuatro CSV originales, corpus_fp_canarias_ampliado.csv, informacion_fp_oficial.csv,
-# mapa_ensenanzas_fichas.csv, control_consolidacion.json y preguntas_desarrollo.csv en sprint-14/.
-# Abre los cuadernos con directorio de trabajo sprint-14/ (en Colab, sube esos archivos al entorno).
-# El script no reconstruye las fichas ampliadas; usa las copias consolidadas y las evidencias de revisión.
-# después, ejecuta los cuadernos en orden: sprint-14/01_eda.ipynb, sprint-14/02_baseline.ipynb,
-# sprint-15/03_modelos.ipynb y sprint-16/notebooks/04_evaluacion.ipynb
+git clone https://github.com/Loonyel/IFCD107-error404.git
+cd IFCD107-error404
+python -m venv .venv-s14
+source .venv-s14/bin/activate          # Windows: .venv-s14\Scripts\activate
+python -m pip install -r sprint-14/requirements.txt
+python sprint-14/descargar_datos.py --solo-verificar
+# Abre sprint-14/01_eda.ipynb y después sprint-14/02_baseline.ipynb
+# Selecciona el entorno .venv-s14 como kernel y ejecuta todas las celdas.
 ```
 
-Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. \[Tiempo total del proyecto pendiente\]. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
+Los cuatro CSV originales y los cuatro archivos consolidados están en `sprint-14/archivos_necesarios/`. Las preguntas de desarrollo y test están en `sprint-14/`. El script verifica por defecto los CSV originales de `archivos_necesarios/`; no reconstruye las fichas consolidadas.
+
+**En Colab:** abre los cuadernos desde GitHub, inicia un entorno limpio e instala las versiones de S14 con `%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-14/requirements.txt`. Reinicia la sesión si la instalación lo requiere y ejecuta todas las celdas en orden (EDA y baseline). Los cuadernos buscan los archivos locales y descargan los que falten desde [el repositorio de S14](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-14), sin subida manual. El 04/12/2026 ejecutamos ambos cuadernos corregidos en Colab. La prueba integral desde un clon limpio es una comprobación distinta.
+
+
+Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
 ### Prueba de descarga en directo (30/11/2026)
 
 Ejecutamos el script `descargar_datos.py` desde Google Colab utilizando una carpeta vacía.
@@ -95,24 +112,24 @@ cd sprint-16/demostrador
 streamlit run app.py               # o: uvicorn api:app --reload
 ```
 
-Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en `sprint-16/docs/demo.mp4` \[o enlace\]. **Qué probar:** Ejemplos previstos (demostrador aún no implementado): «¿Dónde estudiar DAW en Tenerife?» (centros y curso con citas); «¿Qué requisitos tiene Farmacia y Parafarmacia?» (vías de acceso, sin garantizar plaza); «¿Qué salidas tiene Educación Infantil?» (ocupaciones con fuente).. **Entradas que no admite y qué mensaje muestra:** Ejemplo previsto: pedir una tasa de empleo no disponible o inventar una fuente; debe indicar que no dispone de evidencia suficiente, sin inventar datos. \[Mensaje definitivo pendiente\]..
+Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en `sprint-16/docs/demo.mp4` \[o enlace\]. **Qué probar:** Ejemplos previstos (demostrador aún no implementado): «¿Dónde estudiar DAW en Tenerife?» (centros y curso con citas); «¿Qué requisitos tiene Farmacia y Parafarmacia?» (vías de acceso, sin garantizar plaza); «¿Qué salidas tiene Educación Infantil?» (ocupaciones con fuente).. **Entradas que no admite y qué mensaje muestra:** Ejemplo previsto: pedir una tasa de empleo no disponible o inventar una fuente; debe indicar que no dispone de evidencia suficiente, sin inventar datos.
 
 ## 6. Datos y licencias
 
 | Conjunto | Fuente | Licencia | ¿Incluido en el repo? |
 | :---- | :---- | :---- | :---- |
-| Cuatro CSV originales: centros, enseñanzas autorizadas, impartidas y servicios complementarios | [Gobierno de Canarias](https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y [condiciones del portal](https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso) | Incluidos en ZIP local; |
-| Fichas TodoFP | [TodoFP](https://www.todofp.es/que-estudiar/familias-profesionales.html) | [Aviso legal propio](https://www.todofp.es/comunes/aviso-legal.html); reconfirmar redistribución | Incluidas en corpus local;&nbsp; |
-| Normativa FP Adaptada y cualificaciones | [BOC](https://www.gobiernodecanarias.org/boc/2025/046/918.html) y [BOE](https://www.boe.es/) | Resúmenes propios de textos normativos con cita; no se atribuye CC BY automáticamente | Incluidos en corpus local; |
+| Cuatro CSV originales: centros, enseñanzas autorizadas, impartidas y servicios complementarios | [Gobierno de Canarias](https://datos.canarias.es/catalogos/general/dataset/centros-educativos-de-canarias) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y [condiciones del portal](https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso) | Sí, en `sprint-14/archivos_necesarios/`. |
+| Fichas TodoFP | [TodoFP](https://www.todofp.es/que-estudiar/familias-profesionales.html) | [Aviso legal propio](https://www.todofp.es/comunes/aviso-legal.html); redistribución sujeta a sus condiciones | Incluidas en el corpus del repositorio. |
+| Normativa FP Adaptada y cualificaciones | [BOC](https://www.gobiernodecanarias.org/boc/2025/046/918.html) y [BOE](https://www.boe.es/) | Resúmenes propios de textos normativos con cita; no se atribuye CC BY automáticamente | Incluidos en el corpus del repositorio. |
 
-**No hay datos personales** **en el repositorio:** No confirmado para todo el repositorio. Los CSV originales pueden contener contactos o titulares identificables; excluimos contactos innecesarios del corpus y no solicitaremos ni persistiremos datos personales de usuarios.
+**No hay datos personales** **en el repositorio:** No podemos afirmar su ausencia en todos los archivos. Los CSV originales pueden contener contactos o titulares identificables; excluimos contactos innecesarios del corpus y no solicitaremos ni persistiremos datos personales de usuarios.
 
 ## 7. IA responsable (resumen)
 
-- **Clasificación de riesgo (AI Act):** limitado (clasificación preliminar de chatbot informativo con transparencia; pendiente de confirmar con docente). Datos personales: posibles en fuentes originales y consultas; no previstos en corpus..  
-- **Principales riesgos y medidas:** Oferta histórica: mostrar curso y advertir vigencia. Alucinaciones y engaños: citar fuentes y abstenerse sin evidencia. Cobertura desigual y fichas pendientes de revisión: comunicar límites y revisar por isla y tipo de pregunta. Privacidad: no solicitar ni guardar datos personales.. Detalle en `sprint-16/docs/riesgos_eticos.md` y `sprint-16/docs/model_card.md`.  
-- **Limitaciones y usos no permitidos:** No garantiza admisión, empleo ni vigencia de la oferta; no sustituye orientación profesional. Oferta 2025/26 y fichas consultadas en noviembre de 2026; 154 fichas ordinarias pendientes de revisión humana. No inventar fuentes ni tratar datos sensibles..  
-- **Uso de IA:** Hemos pedido ayuda a la IA para preparar código, cuadernos, contraste de fichas, documentación y preguntas. Fran confirmó CC BY 4.0 de los cuatro CSV originales; se documentaron las condiciones propias de TodoFP, BOE y BOC. Registramos ocho tiempos manuales y adaptamos el corpus y las preguntas. La revisión humana completa de las fichas y la autorización de redistribución siguen pendientes..
+- **Clasificación de riesgo (AI Act):** limitado (clasificación preliminar de chatbot informativo con transparencia). Datos personales: posibles en fuentes originales y consultas; no previstos en corpus..  
+- **Principales riesgos y medidas:** Oferta histórica: mostrar curso y advertir vigencia. Alucinaciones y engaños: citar fuentes y abstenerse sin evidencia. Cobertura desigual y limitaciones de las fichas: comunicar límites y revisar por isla y tipo de pregunta. Privacidad: no solicitar ni guardar datos personales.. Detalle en `sprint-16/docs/riesgos_eticos.md` y `sprint-16/docs/model_card.md`.  
+- **Limitaciones y usos no permitidos:** No garantiza admisión, empleo ni vigencia de la oferta; no sustituye orientación profesional. Oferta 2025/26 y fichas consultadas en noviembre de 2026; 154 fichas ordinarias sin revisión individual. No inventar fuentes ni tratar datos sensibles..  
+- **Uso de IA:** Hemos pedido ayuda a la IA para preparar código, cuadernos, contraste de fichas, documentación y preguntas. Fran verificó CC BY 4.0 de los cuatro CSV originales; se documentaron las condiciones propias de TodoFP, BOE y BOC. Registramos ocho tiempos manuales y adaptamos el corpus y las preguntas. Las condiciones de redistribución se detallan en el plan de datos.
 
 ## 8. Equipo y contribuciones
 
@@ -127,11 +144,11 @@ Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en
 
 ## 9. Evidencias de metodología
 
-- **Tablero:** [Tablero Scrum del Sprint 14](sprint-14/scrum/tablero_sprint14.md).
-- **Backlog:** [backlog_y_sprints.md](sprint-14/backlog_y_sprints.md). Hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles.
-- **Planning:** [Sprint Planning del Sprint 14](sprint-14/scrum/planning_sprint14.md) (fecha y validación del equipo pendientes).
+- **Tablero:** [Tablero Scrum del Sprint 14](scrum/tablero_sprint14.md).
+- **Backlog:** [backlog_y_sprints.md](backlog_y_sprints.md). Hemos organizado el trabajo mediante Scrum, con asignación y rotación de roles.
+- **Planning:** [Sprint Planning del Sprint 14](scrum/planning_sprint14.md).
 - **Review:** el docente ha validado S14 y ha indicado continuar con S15.
-- **Retrospectiva:** acuerdos por confirmar con el equipo.
+- **Retrospectiva:** 
 
 ## 10. Créditos y licencia del código
 
@@ -143,7 +160,7 @@ Se abre en [http://localhost:8501](http://localhost:8501). **Plan B:** vídeo en
 
 Proyecto independiente, sin respaldo institucional.
 
-Detalle en [plan_datos_licencias.md](sprint-14/plan_datos_licencias.md).
+Detalle en [plan_datos_licencias.md](plan_datos_licencias.md).
 
 **Librerías principales:**
 
@@ -152,7 +169,7 @@ Detalle en [plan_datos_licencias.md](sprint-14/plan_datos_licencias.md).
 - scikit-learn 1.8.0
 - matplotlib 3.10.8
 
-Versiones según `requirements.txt`.
+Versiones según `sprint-14/requirements.txt`.
 
 **Licencia del código:** [MIT / propia].
 
@@ -164,7 +181,7 @@ Versiones según `requirements.txt`.
 | **Criterio** | **Nivel (1–4)** | **Prueba: una frase de lo que has comprobado** |
 | --- | :---: | --- |
 | Corrección técnica | 3 | Corpus de 2.914 documentos, EDA y baseline TF-IDF con Hit@1 de 11/12 en desarrollo; el docente reprodujo los resultados. |
-| Reproducibilidad | 4 | Descarga en carpeta vacía con cuatro SHA-256 correctos y cuadernos reproducidos por el docente; falta confirmar las rutas definitivas. |
+| Reproducibilidad | 3 | Descarga con cuatro SHA-256 correctos y cuadernos ejecutados con las rutas corregidas en Colab; la prueba integral desde un clon limpio aún no se ha realizado. |
 | Análisis y comunicación al cliente | 3 | Pregunta de negocio, objetivo de 36/40 respuestas fundamentadas y ocho tiempos manuales registrados; se explican las limitaciones. |
 | IA responsable | 3 | Licencias documentadas, registro de riesgos y clasificación preliminar del AI Act; se reconocen las limitaciones de cobertura y revisión humana. |
 
