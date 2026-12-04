@@ -91,6 +91,10 @@ La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar E
 
 **Requisitos:** Python 3.13.5 en S14 y 3.13.18 en S15 · Linux / Google Colab y Windows / Visual Studio Code (Python 3.13.17) · GPU: no necesaria para baseline, BM25 ni las pruebas MiniLM ejecutadas en CPU
 
+### 4.1. Reproducción del Sprint 14
+
+**Visual Studio Code / entorno local:**
+
 ```sh
 git clone https://github.com/Loonyel/IFCD107-error404.git
 cd IFCD107-error404
@@ -109,18 +113,54 @@ Los cuatro CSV originales y los cuatro archivos consolidados están en `sprint-1
 
 Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
 
-### Reproducción del Sprint 15
+### 4.2. Reproducción del Sprint 15
 
-Desde la raíz del clon, creamos un entorno separado del S14:
+Podemos reproducir S15 de forma independiente, sin ejecutar previamente S14: los tres CSV necesarios están en `sprint-15/archivos_necesarios/`.
 
-```sh
-deactivate
-python -m venv .venv-s15
-source .venv-s15/bin/activate          # Windows: .venv-s15\Scripts\activate
-python -m pip install -r sprint-15/requirements.txt
+**Google Colab:**
+
+1. Abrimos [03_modelos.ipynb en Colab](https://colab.research.google.com/github/Loonyel/IFCD107-error404/blob/main/sprint-15/03_modelos.ipynb).
+2. Iniciamos una sesión limpia e instalamos las dependencias en una celda temporal:
+
+```python
+%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-15/requirements.txt
 ```
 
-En Colab usamos una sesión limpia e instalamos las dependencias con `%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-15/requirements.txt`; reiniciamos la sesión si es necesario. Abrimos `sprint-15/03_modelos.ipynb` con directorio de trabajo `sprint-15/` y ejecutamos todas las celdas. En Colab el cuaderno descarga automáticamente los CSV si no los encuentra localmente. Busca en el directorio actual, `archivos_necesarios/` y `../sprint-14/`. La fuente remota es [archivos\_necesarios](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-15/archivos_necesarios). Conservamos las 12 preguntas originales de S14 y usamos 24 en S15.
+3. Reiniciamos la sesión si la instalación lo requiere y ejecutamos todas las celdas del cuaderno en orden.
+4. El cuaderno descarga automáticamente los tres CSV desde GitHub si no los encuentra localmente. No necesitamos subir archivos manualmente ni introducir nombres por teclado. MiniLM necesita conexión a Internet para descargar sus pesos la primera vez.
+5. Guardamos el cuaderno ejecutado y los archivos generados.
+
+**Visual Studio Code / entorno local:**
+
+Desde una terminal nueva, clonamos el repositorio si todavía no lo tenemos y creamos un entorno independiente de S14:
+
+```sh
+git clone https://github.com/Loonyel/IFCD107-error404.git
+cd IFCD107-error404
+python -m venv .venv-s15
+```
+
+Si ya tenemos un clon, usamos su carpeta sin volver a clonarlo. Activamos el entorno según el sistema operativo:
+
+```sh
+# Linux
+source .venv-s15/bin/activate
+# Windows PowerShell (en lugar del comando anterior):
+# .\.venv-s15\Scripts\Activate.ps1
+```
+
+```sh
+python -m pip install -r sprint-15/requirements.txt
+python -m pip install ipykernel
+```
+
+Abrimos `sprint-15/03_modelos.ipynb` en Visual Studio Code con la extensión Jupyter, seleccionamos `.venv-s15` como kernel, usamos `sprint-15/` como directorio de trabajo y ejecutamos todas las celdas (Run All). Trabajamos sobre una copia para conservar los entregables originales.
+
+**Datos y resultados esperados:**
+
+El cuaderno busca los CSV en el directorio actual, `archivos_necesarios/` y `../sprint-14/`. La fuente remota es [archivos_necesarios de S15](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-15/archivos_necesarios). Conservamos las 12 preguntas originales de S14 y usamos 24 en S15.
+
+Al finalizar, comprobamos las 26 celdas de código sin errores, las 69 filas de `registro.csv`, el modelo `modelo_candidato.joblib`, `metadatos.json` y los gráficos `explicacion_modelo.png` y `recuperacion_por_tipo.png`. BM25 debe reproducir Hit@1 de 20/22 (90,91 %) y Hit@5 de 21/22 (95,45 %) en desarrollo; en test, Hit@1 de 15/28 (53,57 %), Hit@5 de 23/28 (82,14 %) y Completa@5 de 20/28 (71,43 %). Los tiempos pueden variar entre equipos.
 
 | Archivo de entrada | SHA-256 |
 | :---- | :---- |
