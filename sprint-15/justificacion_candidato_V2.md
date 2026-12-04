@@ -39,7 +39,7 @@ Propuesta de actualización de la valoración original a partir de las nuevas ev
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 | :---- | :---- | :---- |
 | Corrección técnica | 4 | Hemos comparado los modelos en la misma partición, realizado siete ablaciones, calculado intervalos bootstrap y probado dos variantes de MiniLM con texto limpio. |
-| Reproducibilidad | 3 | El docente reprodujo las 35 filas originales; hemos ampliado el registro a 49 filas y eliminado las entradas manuales, incorporado rutas de datos y fijado las dependencias. La ejecución completa fuera de Colab no se ha probado tras los cambios. |
+| Reproducibilidad | 4 | Hemos ejecutado las 24 celdas de código en Colab y Windows sin errores registrados y comprobado que coinciden las métricas y desviaciones de las 49 filas, las huellas del corpus y las tres métricas de test. |
 | Análisis y comunicación al cliente | 4 | Hemos justificado la elección de BM25 considerando su rendimiento, coste y explicabilidad, contrastando nuestra hipótesis mediante ablaciones, bootstrap, limpieza del texto y el análisis de la caída en test. |
 | IA responsable | 3 | Hemos documentado el uso de IA como herramienta de apoyo, comprobado los resultados mediante ejecuciones reales y analizado las limitaciones del modelo.&nbsp; |
 
