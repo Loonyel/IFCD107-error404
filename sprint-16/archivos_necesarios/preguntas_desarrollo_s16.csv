@@ -1,0 +1,25 @@
+id,tipo,pregunta,respuesta_esperada,evidencia
+P01,directa,¿En qué municipio e isla está la oferta de primero de Gestión Administrativa del IES El Chapatal en 2025/26?,SANTA CRUZ DE TENERIFE; TENERIFE,38011133/8602/2025/26
+P02,directa,¿En qué municipio e isla puedo cursar segundo de Dirección de Servicios en Restauración en el Felo Monzón Grau Bassas en 2025/26?,LAS PALMAS DE GRAN CANARIA; GRAN CANARIA,35015875/4835/2025/26
+P03,directa,¿En qué municipio e isla se ofrece primero de Comercio Internacional en modalidad semipresencial en el IES Agustín de Betancourt en 2025/26?,PUERTO DE LA CRUZ; TENERIFE,38003963/8733/2025/26
+P04,directa,¿En qué municipio e isla puedo estudiar primero de SMR en el CIFP de Adeje en 2025/26?,ADEJE; TENERIFE,38016763/8596/2025/26
+P05,directa,¿En qué municipio e isla se da segundo de Aprovechamiento y Conservación del Medio Natural en el IES Buenavista en 2025/26?,BUENAVISTA DEL NORTE; TENERIFE,38006174/7086/2025/26
+P06,directa,¿En qué municipio e isla está la oferta de segundo de Atención a Personas en Situación de Dependencia a distancia del CIFP Villa de Agüimes en 2025/26?,AGÜIMES; GRAN CANARIA,35014664/6097/2025/26
+P07,directa,¿En qué municipio e isla puedo hacer primero de Actividades Comerciales en el IES Corralejo en 2025/26?,LA OLIVA; FUERTEVENTURA,35010476/8611/2025/26
+P08,directa,¿En qué municipio e isla se ofrece primero de Laboratorio Clínico y Biomédico en Los Gladiolos en 2025/26?,SANTA CRUZ DE TENERIFE; TENERIFE,38016519/8686/2025/26
+P09,directa,¿En qué municipio e isla puedo cursar primero de Integración Social semipresencial en Inforpro en 2025/26?,LAS PALMAS DE GRAN CANARIA; GRAN CANARIA,35014585/8718/2025/26
+P10,directa,¿En qué municipio e isla está la oferta de primero de Marketing y Publicidad de La Laboral de La Laguna en 2025/26?,SAN CRISTÓBAL DE LA LAGUNA; TENERIFE,38002791/8669/2025/26
+P11,directa,¿En qué municipio e isla se puede estudiar primero de Estética Integral y Bienestar en el IES La Minilla en 2025/26?,LAS PALMAS DE GRAN CANARIA; GRAN CANARIA,35002960/8659/2025/26
+P12,directa,¿En qué municipio e isla ofrece el IES Las Huesas el programa IFE+16 PFPA de Operaciones de Grabación y Tratamiento de Datos y Documentos en 2025/26?,TELDE; GRAN CANARIA,35009851/9033/2025/26
+P13,directa,¿Puedo acceder a Administración y Finanzas con un título de Técnico de grado medio?,"Sí, figura como una vía de acceso.",FPINFO-a51266219676
+P14,directa,¿Con un título de FP básica puedo entrar en Mantenimiento Electromecánico?,"Sí, el título profesional básico figura entre las vías de acceso.",FPINFO-70c8ca9c7b0a
+P15,directa,¿Me sirve haber superado una formación de Grado C incluida en Asistencia a la Dirección para acceder a ese ciclo?,Sí.,FPINFO-05d8b3ccfa1e
+P16,directa,¿En qué tipos de espacios de ocio infantil podría trabajar si termino Educación Infantil?,"Ludotecas, bibliotecas, centros de ocio o granjas escuela, entre otras.",FPINFO-f60eb8171cce
+P17,directa,¿Qué trabajo relacionado con medir el ruido puedo hacer con Audiología Protésica?,Técnico o técnica en medición de nivel sonoro.,FPINFO-74af2fdc81bd
+P18,directa,¿Qué trabajos relacionados con el patrimonio natural aparecen en las salidas de Educación y Control Ambiental?,Guía ambiental y guía-intérprete del patrimonio natural.,FPINFO-b784e71618fa
+P19,varias fuentes,¿En qué municipio podía hacer primero de Mecatrónica Industrial en el Tony Gallardo en 2025/26 y qué trabajo de planificación del mantenimiento aparece entre sus salidas?,Las Palmas de Gran Canaria; técnico en planificación y programación de procesos de mantenimiento de instalaciones de maquinaria y equipo industrial.,35015887/8663/2025/26 + FPINFO-04eaf7167490
+P20,varias fuentes,¿En qué municipio se daba segundo de Mediación Comunicativa en La Laboral de La Laguna en 2025/26 y qué trabajo con personas sordociegas indica su ficha?,"San Cristóbal de La Laguna; mediador o asistente de personas sordociegas, entre otros.",38002791/7408/2025/26 + FPINFO-f5782ffad3c2
+P21,varias fuentes,"¿Tercero de Automoción en el CIFP Cruz de Piedra en 2025/26 era presencial o a distancia, y qué puesto de trabajo en la ITV aparece en su ficha?",A distancia; encargado o encargada de ITV.,35014640/6095/2025/26 + FPINFO-31d458d2ecc0
+P22,varias fuentes,¿En qué municipio se daba segundo de Laboratorio de Análisis y de Control de Calidad en el IES Tegueste en 2025/26 y qué trabajo de análisis microbiológico de aguas recoge su ficha?,Tegueste; analista microbiológico de aguas potables y residuales.,38011777/4732/2025/26 + FPINFO-4880f2d9122e
+P23,sin respuesta,¿Cuánto tendría que pagar por el material obligatorio de Mecatrónica Industrial en el Tony Gallardo?,No consta en el corpus.,(ninguna)
+P24,sin respuesta,¿Cuántas solicitudes de admisión hubo para Audiología Protésica en Canarias en 2025/26?,No consta en el corpus.,(ninguna)
