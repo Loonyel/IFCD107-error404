@@ -1,0 +1,5 @@
+# Preservar la integridad SHA-256 del corpus candidato BM25
+sprint-15/archivos_necesarios/corpus_fp_canarias_ampliado.csv -text
+
+# Preservar los modelos binarios
+*.joblib -text
