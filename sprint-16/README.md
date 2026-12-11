@@ -422,7 +422,7 @@ Versiones registradas en S14 (entorno original).
 
 **Librerías principales de S16:** Python 3.13 (64 bits), numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, scipy 1.16.3, joblib 1.6.0, streamlit 1.51.0, fastapi 0.128.2, uvicorn 0.48.0 y pytest 9.0.2, según `sprint-16/demostrador/requirements.txt`.
 
-**Licencia del código:** \[MIT / propia\].
+**Licencia del código:** MIT.
 
 ### Revisión del método S15 (04/12/2026)
 
@@ -474,7 +474,15 @@ Ejecutamos las 26 celdas de V4 sin salidas de error. Las primeras 49 filas coinc
 - `sprint-16/docs/riesgos_eticos.md`: registro actualizado y condiciones de cierre.
 - `sprint-16/evidencias/reproducibilidad/verificacion_reproducibilidad.md`: acta confirmada por Eli y commit verificado.
 
-Rutas de destino previstas para los documentos aportados; comprobar su presencia en GitHub. No consta licencia específica acreditada del código o modelo.
+Los documentos de cierre están incorporados al repositorio en las rutas indicadas.
+
+## Verificación externa del docente (11/12/2026)
+
+Revisión sobre el commit d1727f4, desde un clon limpio en Linux con Python 3.13.18. Veredicto: OK condicionado, muy cerca de OK.
+- Instalación sin errores y pip check sin incompatibilidades; 109 pruebas superadas en 12,7 s desde el demostrador y en 10,9 s desde la raíz.
+- Huellas SHA-256 del corpus y modelo correctas; Streamlit arranca y responde a la comprobación de salud; FastAPI responde correctamente a consultas, abstenciones y validación de longitud.
+- Notebook 04_evaluacion.ipynb ejecutado íntegramente (excepto la celda %pip, comentada); los tres CSV de salida coinciden byte a byte con los entregados.
+- Comprobación literal independiente de las 40 respuestas: 28 con dato y evidencias esperados y 12 abstenciones sin fuentes. Hit@5 28/28, Completa@5 27/28, citas 28/28 y abstención 12/12. Se confirma la congelación de V9 antes de crear el test definitivo.
 
 ## Revisión con la rúbrica del Sprint 16
 
@@ -483,7 +491,7 @@ Rutas de destino previstas para los documentos aportados; comprobar su presencia
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 | :---- | :---- | :---- |
 | Corrección técnica | 4  | Evaluación de 40 consultas, métricas por subgrupo, mitigación medida en desarrollo, análisis de F11 y F22, intervalos bootstrap y 109 pruebas superadas; confirmar todos los requisitos del nivel. |
-| Reproducibilidad | 4  | Dependencias fijadas, Python 3.13, clon limpio y corrección SHA-256 acreditados; acta confirmada por Eli; falta acreditar independencia respecto a la autoría del README, commits de todos y etiqueta. |
+| Reproducibilidad | 4  | Dependencias fijadas, Python 3.13, clon limpio y corrección SHA-256 acreditados; acta confirmada por Eli y revisión externa del docente sobre d1727f4. |
 | Análisis y comunicación al cliente | 3  | Memoria y model card documentan métricas, incertidumbre, limitaciones y recomendaciones; PDF aportado (17 páginas físicas, incluidas portada, índice y referencias); confirmar criterio docente de extensión y revisión independiente. |
 | IA responsable | 3 | Registro con medidas y evidencias, transparencia y clasificación preliminar; quedan riesgos altos abiertos y aceptación residual pendiente de confirmar. |
 
