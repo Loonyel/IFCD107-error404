@@ -489,4 +489,4 @@ Rutas de destino previstas para los documentos aportados; comprobar su presencia
 
 **Lo primero que mejoraríamos:** actualizar la oferta, ampliar la evaluación externa y territorial, auditar privacidad y condiciones de reutilización antes de un despliegue real.
 
-**Cierre:** comprobar los nueve archivos del equipo y las cuatro autoevaluaciones, los commits de todos, la entrega confidencial al docente, la lista de congelación y la review y retro oral. Crear la etiqueta `v1.0-entrega` cuando esté todo validado. No se acredita todavía su creación.
+**Cierre:** comprobar los nueve archivos del equipo y las cuatro autoevaluaciones, los commits de todos, la entrega confidencial al docente, la lista de congelación y la review y retro oral. Crear la etiqueta `v1.0-entrega` cuando esté todo validado.
