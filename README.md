@@ -129,7 +129,7 @@ Detalle en `sprint-16/notebooks/04_evaluacion.ipynb`, `sprint-16/evidencias/metr
 │   └── notebooks/
 │       └── 04_evaluacion.ipynb
 └── sprint-17/                 # defensa
-    └── presentacion_defensa.pdf, plantilla_storytelling.md
+    └── presentacion_defensa.pdf, storytelling.md
 ```
 
 La documentación técnica de S16 está incorporada en las rutas indicadas, según la revisión docente del 11/12/2026. El vídeo se enlaza en este README.
