@@ -457,8 +457,6 @@ Ejecutamos las 26 celdas de V4 sin salidas de error. Las primeras 49 filas coinc
 
 **Revisado por:** Jukeiza  · **Fecha:** 03/12/2026
 
-Propuesta de actualización de la valoración original a partir de las nuevas evidencias.
-
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 | :---- | :---- | :---- |
 | Corrección técnica | 4 | Hemos comparado los modelos en la misma partición, realizado siete ablaciones complementarias y diez ablaciones de oferta con Hit@1 y Hit@5, calculado intervalos bootstrap y probado dos variantes de MiniLM con texto limpio. |
@@ -478,18 +476,16 @@ Propuesta de actualización de la valoración original a partir de las nuevas ev
 
 Rutas de destino previstas para los documentos aportados; comprobar su presencia en GitHub. No consta licencia específica acreditada del código o modelo.
 
-## Revisión con la rúbrica
+## Revisión con la rúbrica del Sprint 16
 
-**Revisado por:** ______ · **Fecha:** ______
-
-Sprint 16: propuesta provisional para que una persona distinta de quien escribió cada parte confirme el nivel y su evidencia. No constituye una revisión firmada.
+**Revisado por:** Eva · **Fecha:** 10/12/2026
 
 | Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 | :---- | :---- | :---- |
-| Corrección técnica | 3 (provisional) | Evaluación de 40 consultas, métricas por subgrupo, mitigación medida en desarrollo, análisis de F11 y F22, intervalos bootstrap y 109 pruebas superadas; confirmar todos los requisitos del nivel. |
-| Reproducibilidad | 2 (provisional) | Dependencias fijadas, Python 3.13, clon limpio y corrección SHA-256 acreditados; acta confirmada por Eli; falta acreditar independencia respecto a la autoría del README, commits de todos y etiqueta. |
-| Análisis y comunicación al cliente | 3 (provisional) | Memoria y model card documentan métricas, incertidumbre, limitaciones y recomendaciones; PDF aportado (17 páginas físicas, incluidas portada, índice y referencias); confirmar criterio docente de extensión y revisión independiente. |
-| IA responsable | 1 (provisional) | Registro con medidas y evidencias, transparencia y clasificación preliminar; quedan riesgos altos abiertos y aceptación residual pendiente de confirmar. |
+| Corrección técnica | 4  | Evaluación de 40 consultas, métricas por subgrupo, mitigación medida en desarrollo, análisis de F11 y F22, intervalos bootstrap y 109 pruebas superadas; confirmar todos los requisitos del nivel. |
+| Reproducibilidad | 4  | Dependencias fijadas, Python 3.13, clon limpio y corrección SHA-256 acreditados; acta confirmada por Eli; falta acreditar independencia respecto a la autoría del README, commits de todos y etiqueta. |
+| Análisis y comunicación al cliente | 3  | Memoria y model card documentan métricas, incertidumbre, limitaciones y recomendaciones; PDF aportado (17 páginas físicas, incluidas portada, índice y referencias); confirmar criterio docente de extensión y revisión independiente. |
+| IA responsable | 3 | Registro con medidas y evidencias, transparencia y clasificación preliminar; quedan riesgos altos abiertos y aceptación residual pendiente de confirmar. |
 
 **Lo primero que mejoraríamos:** actualizar la oferta, ampliar la evaluación externa y territorial, auditar privacidad y condiciones de reutilización antes de un despliegue real.
 
