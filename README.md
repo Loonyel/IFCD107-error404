@@ -14,24 +14,9 @@
 | :---- | :---- | :---- | :---- | :---- |
 | Baseline (TF-IDF \+ coseno) | Hit@1: 11/12 (91,67 %) | Hit@1: 13/28 (46,43 %); Hit@5: 19/28 (67,86 %) | 3,82 s (cuaderno completo, Linux) | Corpus de 2.914 documentos; 12 preguntas sin respuesta/adversariales no evaluables como respuestas por el recuperador. Test ya consultado: reservar otro independiente si se usa para mejorar el modelo. |
 | Baseline S15 (TF-IDF \+ coseno) | Hit@1: 72,73 %; Hit@5: 86,36 % | No evaluado (solo validación) | 1,15 s | Misma partición ampliada. |
-| TF-IDF (1,2) | Hit@1: 81,82 %; Hit@5: 90,91 % | No evaluado (solo validación) | 1,20 s | N-gramas. |
-| Híbrido TF-IDF \+ BM25 (25/75) | Hit@1: 86,36 %; Hit@5: 95,45 % | No evaluado (solo validación) | 2,28 s | Combina puntuaciones. |
-| MiniLM multilingüe (128 tokens) | Hit@1: 18,18 %; Hit@5: 45,45 % | No evaluado (solo validación) | 407,51 s | Texto completo. |
-| MiniLM limpio con ubicación | Hit@1: 40,91 %; Hit@5: 68,18 % | No evaluado (solo validación) | 145,61 s | Estudio, Titulación, Centro, Municipio e Isla. |
-| MiniLM limpio reducido | Hit@1: 50,00 %; Hit@5: 77,27 % | No evaluado (solo validación) | 119,54 s | Estudio, Titulación y Centro. |
 | **Candidato final: BM25** | Hit@1: 90,91 %; Hit@5: 95,45 %; Completa@5: 90,91 % | Hit@1: 53,57 %; Hit@5: 82,14 %; Completa@5: 71,43 % | 1,03 s | k1=1,5; b=0,75. Seleccionado con desarrollo. |
 
-En S15 ampliamos desarrollo a 24 preguntas (22 evaluables). El registro original tiene 35 filas: 14 ejecuciones medidas con Hit@1 y Hit@5 (28 filas) y 7 ablaciones (7 filas); en total, 21 pruebas distintas. Añadimos 10 mediciones bootstrap y cuatro filas de dos configuraciones MiniLM: 49 filas antes de V4. Añadimos 20 mediciones de ablación de oferta: 69 filas finales. Los tiempos dependen de la máquina y no equivalen a latencia por consulta; las variantes limpias no incluyen la carga del encoder.
-
-Con 2.000 remuestreos y semilla 42, BM25 obtiene Hit@1 de 90,91 % ± 6,17 puntos (intervalo del 95 %: 77,27–100 %) y el híbrido 86,36 % ± 7,29 puntos (72,73–100 %). El intervalo pareado de la diferencia incluye cero. Elegimos BM25 por rendimiento observado, simplicidad y explicabilidad, no por superioridad estadística demostrada.
-
-La limpieza del texto mejora MiniLM del 18,18 % al 50,00 % en nuestra variante reducida. El docente obtuvo 63,64 % con solo Estudio y Centro, una configuración distinta. La representación del texto condiciona el rendimiento; las variantes cortas pierden información de acceso y salidas.
-
-El Hit@1 de BM25 baja 37,34 puntos en test. Según el informe docente, desarrollo contiene nombres literales del corpus (140 caracteres de media) y test usa lenguaje más natural (93 caracteres). Esto puede favorecer a BM25 en desarrollo. En S14 fijamos 36/40 respuestas completas y fundamentadas; en S15 medimos recuperación porque aún no hay generador de respuestas. En S16 evaluamos respuestas completas y abstenciones con 40 consultas reservadas nuevas. El test original ya se utilizó en S14 y S15; el nuevo conjunto no es completamente ciego ni acredita generalización a otro corpus.
-
-La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar Estudio/Titulación, 27,27 al retirar Denominación Centro, 18,18 al retirar Salidas profesionales y 9,09 al retirar Requisitos de acceso. Familia, Nivel y Modalidad no muestran caída individual en estas consultas.
-
-*(Detalle en `sprint-15/registro.csv` y `sprint-15/justificacion_candidato.md`; la memoria técnica corresponde al S16.)*
+El proyecto evolucionó desde TF-IDF en S14 hasta BM25 en S15 y la lógica V9 en S16. La selección de BM25 se realizó sobre desarrollo; su caída en el test histórico advierte de los límites de generalización. Los experimentos completos, ablaciones y análisis estadísticos se encuentran en [Sprint 15](sprint-15/README.md) y [Sprint 16](sprint-16/README.md).
 
 ### Resultados finales del Sprint 16 (BM25 / V9)
 
@@ -43,14 +28,7 @@ La ablación en desarrollo muestra caídas de Hit@1 de 40,91 puntos al retirar E
 | Citas completas | — | 28/28 (100 %) |
 | Abstención correcta | — | 12/12 (100 %) |
 
-| Subgrupo | Inicial (desarrollo) | V9 desarrollo | V9 test reservado |
-| :---- | ----: | ----: | ----: |
-| Directas | 12/20 (60 %) | 20/20 (100 %) | 20/20 (100 %) |
-| Varias fuentes | 0/8 (0 %) | 8/8 (100 %) | 8/8 (100 %) |
-| Sin respuesta | 8/8 | 8/8 | 8/8 |
-| Engaños | 4/4 | 4/4 | 4/4 |
-
-En T13–T20 ampliamos la detección de salidas laborales en singular; en T21–T24 normalizamos ordinales y búsqueda por centro; en T25–T28 separamos consultas múltiples y unimos fuentes. La comparación inicial procede del registro histórico del notebook, no de una nueva ejecución independiente. El primer test S16 de 40 consultas pasó a desarrollo; las 40 nuevas consultas reservadas se evaluaron con V9 congelada, aunque el test no es completamente ciego. No aplicamos validación cruzada supervisada: el índice documental es fijo. El intervalo bootstrap del 95 % de Completa@5 es 89,29–100 %. Los intervalos de Hit@5, citas y abstención son 100–100 % por ausencia de fallos en la muestra; no implican certeza poblacional. F11 añade un centro no solicitado: si se penaliza, la valoración baja a 39/40 (97,5 %). F22 no recupera todas las evidencias en Top-5, aunque la respuesta final contiene las solicitadas. Superamos el objetivo técnico del 90 % según la valoración del equipo. No se calculó un intervalo para la corrección valorada de 40/40. No se acredita equidad territorial ni generalización a otro corpus.
+El 40/40 corresponde a la valoración del equipo; penalizando el centro adicional de F11 se obtiene 39/40. F22 no recupera todas las evidencias en Top-5, aunque la respuesta final sí las contiene. El test no es completamente ciego ni demuestra robustez ante preguntas libres.
 
 ### Métrica de negocio: tiempo de búsqueda (10/12/2026)
 
@@ -154,7 +132,7 @@ Detalle en `sprint-16/notebooks/04_evaluacion.ipynb`, `sprint-16/evidencias/metr
     └── presentacion_defensa.pdf, plantilla_storytelling.md
 ```
 
-La estructura de S16 refleja los archivos de la copia ZIP y la ubicación prevista de los tres documentos técnicos finales en `docs/`. El vídeo se enlaza en el README.
+La documentación técnica de S16 está incorporada en las rutas indicadas, según la revisión docente del 11/12/2026. El vídeo se enlaza en este README.
 
 *(Cada `sprint-NN/` lleva además una hoja `autoevaluacion_nombre.md` por persona. La coevaluación confidencial del anexo B **no se sube**: se entrega al docente.)*
 
@@ -162,128 +140,9 @@ La estructura de S16 refleja los archivos de la copia ZIP y la ubicación previs
 
 **Requisitos:** Python 3.13 de 64 bits para S16 (verificado con 3.13.17) · Python 3.13.5 en S14 y 3.13.18 en S15 · Linux / Google Colab y Windows / Visual Studio Code (Python 3.13.17) · GPU: no necesaria para baseline, BM25 ni las pruebas MiniLM ejecutadas en CPU
 
-### 4.1. Reproducción del Sprint 14
+Para reproducir los experimentos históricos, consultar [Sprint 14](sprint-14/README.md) y [Sprint 15](sprint-15/README.md). La entrega final se ejecuta sin reentrenar el modelo.
 
-**Visual Studio Code / entorno local:**
-
-```sh
-git clone https://github.com/Loonyel/IFCD107-error404.git
-cd IFCD107-error404
-python -m venv .venv-s14
-source .venv-s14/bin/activate          # Windows: .venv-s14\Scripts\activate
-python -m pip install -r sprint-14/requirements.txt
-python sprint-14/descargar_datos.py --solo-verificar
-# Abre sprint-14/01_eda.ipynb y después sprint-14/02_baseline.ipynb
-# Selecciona el entorno .venv-s14 como kernel y ejecuta todas las celdas.
-```
-
-Los cuatro CSV originales y los cuatro archivos consolidados están en `sprint-14/archivos_necesarios/`. Las preguntas de desarrollo y test están en `sprint-14/`. El script verifica por defecto los CSV originales de `archivos_necesarios/`; no reconstruye las fichas consolidadas.
-
-**En Colab:** abre los cuadernos desde GitHub, inicia un entorno limpio e instala las versiones de S14 con `%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-14/requirements.txt`. Reinicia la sesión si la instalación lo requiere y ejecuta todas las celdas en orden (EDA y baseline). Los cuadernos buscan los archivos locales y descargan los que falten desde [el repositorio de S14](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-14), sin subida manual. El 04/12/2026 ejecutamos ambos cuadernos corregidos en Colab. La prueba integral desde un clon limpio es una comprobación distinta.
-
-
-Tiempo total medido del Sprint 14 con datos locales y dependencias instaladas: 13,64 s (0,23 minutos): verificación 1,59 s, EDA 8,23 s y baseline 3,82 s. Una ejecución por etapa en Linux con Python 3.13.5, incluyendo arranque de los cuadernos. No incluye descarga, instalación, preparación inicial de fichas ni sprints posteriores. **Semilla fija:** `SEMILLA = 42` (definida en la primera celda de cada cuaderno).
-
-### 4.2. Reproducción del Sprint 15
-
-Podemos reproducir S15 de forma independiente, sin ejecutar previamente S14: los tres CSV necesarios están en `sprint-15/archivos_necesarios/`.
-
-**Google Colab:**
-
-1. Abrimos [03_modelos.ipynb en Colab](https://colab.research.google.com/github/Loonyel/IFCD107-error404/blob/main/sprint-15/03_modelos.ipynb).
-2. Iniciamos una sesión limpia e instalamos las dependencias en una celda temporal:
-
-```python
-%pip install -r https://raw.githubusercontent.com/Loonyel/IFCD107-error404/main/sprint-15/requirements.txt
-```
-
-3. Reiniciamos la sesión si la instalación lo requiere y ejecutamos todas las celdas del cuaderno en orden.
-4. El cuaderno descarga automáticamente los tres CSV desde GitHub si no los encuentra localmente. No necesitamos subir archivos manualmente ni introducir nombres por teclado. MiniLM necesita conexión a Internet para descargar sus pesos la primera vez.
-5. Guardamos el cuaderno ejecutado y los archivos generados.
-
-**Visual Studio Code / entorno local:**
-
-Desde una terminal nueva, clonamos el repositorio si todavía no lo tenemos y creamos un entorno independiente de S14:
-
-```sh
-git clone https://github.com/Loonyel/IFCD107-error404.git
-cd IFCD107-error404
-python -m venv .venv-s15
-```
-
-Si ya tenemos un clon, usamos su carpeta sin volver a clonarlo. Activamos el entorno según el sistema operativo:
-
-```sh
-# Linux
-source .venv-s15/bin/activate
-# Windows PowerShell (en lugar del comando anterior):
-# .\.venv-s15\Scripts\Activate.ps1
-```
-
-```sh
-python -m pip install -r sprint-15/requirements.txt
-python -m pip install ipykernel
-```
-
-Abrimos `sprint-15/03_modelos.ipynb` en Visual Studio Code con la extensión Jupyter, seleccionamos `.venv-s15` como kernel, usamos `sprint-15/` como directorio de trabajo y ejecutamos todas las celdas (Run All). Trabajamos sobre una copia para conservar los entregables originales.
-
-**Datos y resultados esperados:**
-
-El cuaderno busca los CSV en el directorio actual, `archivos_necesarios/` y `../sprint-14/`. La fuente remota es [archivos_necesarios de S15](https://github.com/Loonyel/IFCD107-error404/tree/main/sprint-15/archivos_necesarios). Conservamos las 12 preguntas originales de S14 y usamos 24 en S15.
-
-Al finalizar, comprobamos las 26 celdas de código sin errores, las 69 filas de `registro.csv`, el modelo `modelo_candidato.joblib`, `metadatos.json` y los gráficos `explicacion_modelo.png` y `recuperacion_por_tipo.png`. BM25 debe reproducir Hit@1 de 20/22 (90,91 %) y Hit@5 de 21/22 (95,45 %) en desarrollo; en test, Hit@1 de 15/28 (53,57 %), Hit@5 de 23/28 (82,14 %) y Completa@5 de 20/28 (71,43 %). Los tiempos pueden variar entre equipos.
-
-| Archivo de entrada | SHA-256 |
-| :---- | :---- |
-| `corpus_fp_canarias_ampliado.csv` | `be86c43d3f3604ff07fafebb13acba86a2899f19af6cf1eea4d0099445e9765f` |
-| `preguntas_desarrollo.csv` (24 preguntas) | `6791cb2ea71fe6a85b3064819d7e81f31b2d658bd94197b3f3a37ecb1cfbae26` |
-| `set_preguntas.csv` (40 preguntas, versión corregida) | `fe081a5ae082ead0158a4fa1a33b38a852503e3830feb3e725cab59ce2f240f1` |
-
-Para reproducir los experimentos usamos una copia de trabajo, sin sobrescribir los entregables definitivos. Los responsables se definen en una configuración inicial sin entradas por teclado. MiniLM requiere descargar sus pesos en la primera ejecución. El docente reprodujo las 35 filas originales; la ejecución corregida se realizó en Colab. También ejecutamos el cuaderno en Windows mediante Visual Studio Code y comparamos los resultados con Colab. El registro se reinicia al ejecutar desde el principio. Para revisar el candidato ya evaluado conservamos `metadatos.json` y `modelo_candidato.joblib`; no repetimos el test para ajustar el modelo. Las ablaciones complementarias y las diez ablaciones de oferta se realizan únicamente sobre desarrollo.
-
-**Tiempo medido en S15 (Colab V4, 04/12/2026):** 879,36 s en las 14 ejecuciones originales, 2,97 s en las siete ablaciones y 265,15 s en las dos variantes limpias. Sumamos cada ejecución una sola vez; no es el tiempo total del cuaderno.
-
-### Reproducibilidad en dos entornos (03/12/2026, ejecución histórica)
-
-Comparamos los cuadernos ejecutados y los registros de Google Colab y Visual Studio Code en Windows. Las 24 celdas de código de cada cuaderno tienen contador de ejecución y no contienen salidas de error. Coinciden las 49 filas en identificador, responsable, modelo, hiperparámetros, huella del corpus, semilla, métrica, valor y desviación. Las fechas, los tiempos y las notas del entorno pueden diferir. El test reproduce Hit@1 \= 0,535714, Hit@5 \= 0,821429 y Completa@5 \= 0,714286. No usamos esta repetición para ajustar el candidato.
-
-| Dependencia | Colab | Windows |
-| :---- | :---- | :---- |
-| Python | 3.13.18 | 3.13.17 |
-| NumPy | 2.4.6 | 2.3.5 |
-| pandas | 2.2.3 | 2.2.3 |
-| scikit-learn | 1.6.1 | 1.8.0 |
-| sentence-transformers | 5.7.0 | 5.7.0 |
-| torch | 2.14.1+cpu | 2.14.1 |
-
-&nbsp;
-
-| Prueba MiniLM | Colab | Windows |
-| :---- | ----: | ----: |
-| 128 tokens | 407,51 s | 94,03 s |
-| 256 tokens | 407,15 s | 110,97 s |
-| Texto limpio con ubicación | 145,61 s | 35,27 s |
-| Texto limpio reducido | 119,54 s | 22,02 s |
-
-Los tiempos dependen del equipo y de la carga del modelo. La coincidencia de resultados con versiones distintas aporta evidencia de reproducibilidad, pero no demuestra una instalación limpia de todas las versiones fijadas en requirements.txt. Las evidencias con esos nombres se actualizaron posteriormente a V4; conservamos el registro de Colab y el modelo candidato.
-
-### Prueba de descarga en directo (30/11/2026)
-
-Ejecutamos el script `descargar_datos.py` desde Google Colab utilizando una carpeta vacía.
-
-| Archivo | Filas | SHA-256 |
-| :---- | ----: | :---- |
-| centros.csv | 1.472 | Correcto |
-| ensenanzas-autorizadas-por-centro.csv | 14.138 | Correcto |
-| ensenanzas-impartidas-por-centro.csv | 18.324 | Correcto |
-| servicios-complementarios-por-centro.csv | 972 | Correcto |
-| **Total** | **34.906** | **4/4 correctos** |
-
-**Tiempo real de descarga y verificación:** 3,532 segundos.
-
-La ejecución finalizó sin errores y generó un registro JSON como evidencia de reproducibilidad.
-
-### 4.3. Reproducción del Sprint 16
+### Reproducción del Sprint 16
 
 **Windows PowerShell (clon limpio):**
 
@@ -303,20 +162,11 @@ python -m pytest -q
 
 La comprobación de arquitectura debe devolver 64 y la versión debe ser Python 3.13.x. Si la activación está bloqueada, desde la raíz se puede utilizar directamente `.\.venv\Scripts\python.exe` en lugar de `python` (ajustar la ruta al cambiar de carpeta). No utilizar Python 3.14 o 3.15 para estas dependencias fijadas.
 
-**Linux:** desde un clon nuevo, crear el entorno con `python3.13 -m venv .venv`, activarlo con `source .venv/bin/activate` y ejecutar los mismos comandos de instalación y pruebas; para verificar la huella utilizar `sha256sum sprint-15/archivos_necesarios/corpus_fp_canarias_ampliado.csv` desde la raíz. Esta variante de S16 no se ha verificado en un clon limpio Linux.
+**Linux:** desde un clon nuevo, crear el entorno con `python3.13 -m venv .venv`, activarlo con `source .venv/bin/activate` y ejecutar los mismos comandos de instalación y pruebas; para verificar la huella utilizar `sha256sum sprint-15/archivos_necesarios/corpus_fp_canarias_ampliado.csv` desde la raíz. El docente verificó S16 desde un clon limpio Linux el 11/12/2026 (commit `d1727f4`).
 
 El demostrador utiliza el corpus y el modelo candidato de S15; no requiere reentrenamiento. Conservamos `sprint-15/modelo_candidato.joblib` y sus metadatos. Para consultar la evaluación final, abrir `sprint-16/notebooks/04_evaluacion.ipynb` y sus salidas guardadas; no repetir el test reservado para ajustar el modelo.
 
-**Verificación del 10/12/2026 (Eli):** Windows, Python 3.13.17, pandas 2.2.3 y scikit-learn 1.6.1. La primera ejecución obtuvo 1 prueba superada y 108 errores por conversión LF a CRLF del corpus. Se corrigió localmente y se obtuvieron 109 pruebas superadas en 29,54 s. Incorporamos `.gitattributes` en la raíz:
-
-```gitattributes
-sprint-15/archivos_necesarios/corpus_fp_canarias_ampliado.csv -text
-*.joblib -text
-```
-
-En un nuevo clon con `core.autocrlf=true` se conservó la huella SHA-256 `be86c43d3f3604ff07fafebb13acba86a2899f19af6cf1eea4d0099445e9765f`. Resultado definitivo: `109 passed in 30.48s`; `pip check`: `No broken requirements found.` Streamlit arrancó y FastAPI respondió correctamente a salud, consulta y abstención.
-
-**Tiempo medido:** 30,48 s para las pruebas definitivas, no para el proceso completo. No se ha medido el tiempo total de clonación, instalación y ejecución. La prueba acredita el demostrador y sus pruebas, no la ejecución integral de los notebooks. Eli confirmó el acta el 10/12/2026. Commit verificado: `0f395b5825329787a01eb64c6bceca832822d227`. Las capturas de respuestas Streamlit corresponden al primer clon corregido; la última acredita el arranque en el definitivo. FastAPI devolvió HTTP 200 en salud, consulta con fuentes y abstención. No se repitió el test reservado ni se reentrenó el candidato. Detalle en `sprint-16/evidencias/reproducibilidad/verificacion_reproducibilidad.md`.
+**Verificación interna (10/12/2026):** 109 pruebas superadas en 30,48 s en Windows, Python 3.13.17, con dependencias compatibles y SHA-256 correcto tras incorporar `.gitattributes`. Acta del commit `0f395b5825329787a01eb64c6bceca832822d227`: [verificación de reproducibilidad](sprint-16/evidencias/reproducibilidad/verificacion_reproducibilidad.md). No se midió el tiempo total de instalación y ejecución.
 
 ## 5\. Cómo lanzar el demostrador
 
@@ -409,65 +259,7 @@ Proyecto independiente, sin respaldo institucional.
 
 Detalle en [plan\_datos\_licencias.md](sprint-14/plan_datos_licencias.md).
 
-**Librerías principales:**
-
-- pandas 2.2.3  
-- numpy 2.3.5  
-- scikit-learn 1.8.0  
-- matplotlib 3.10.8
-
-Versiones registradas en S14 (entorno original).
-
-**Librerías principales de S15:** numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, scipy 1.16.3, joblib 1.6.0 y matplotlib 3.10.0, según `metadatos.json`. También utilizamos sentence-transformers 5.7.0 y torch 2.14.1, fijadas en `sprint-15/requirements.txt`.
-
-**Librerías principales de S16:** Python 3.13 (64 bits), numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, scipy 1.16.3, joblib 1.6.0, streamlit 1.51.0, fastapi 0.128.2, uvicorn 0.48.0 y pytest 9.0.2, según `sprint-16/demostrador/requirements.txt`.
-
-**Licencia del código:** \[MIT / propia\].
-
-### Revisión del método S15 (04/12/2026)
-
-La versión V3 añade comprobaciones automáticas de separación entre desarrollo y test: cero preguntas exactas, evidencias y centros asociados compartidos. Las 25 celdas se ejecutaron sin salidas de error y las 49 filas conservan las métricas y desviaciones anteriores. Las variantes de k1 y b empatan (20/22); no constituyen una mejora. En desarrollo obtenemos 12/12 en consultas literales de oferta y 8/10 en las restantes; en test, 15/28. Conservamos el candidato y el test histórico sin reajustes. Detalle en `sprint-15/justificacion_candidato.md`.
-
-### Ablación completa de los campos de oferta (V4, 04/12/2026)
-
-Repetimos la ablación retirando individualmente cada uno de los diez campos de los 2.751 documentos de oferta y manteniendo intactas las 163 fichas informativas. Reconstruimos el índice BM25 con k1=1,5 y b=0,75 en cada prueba y medimos únicamente las 22 consultas evaluables de desarrollo. La referencia es 20/22 en Hit@1 y 21/22 en Hit@5. Las comprobaciones automáticas verifican que las fichas no cambian y que el campo retirado desaparece de la oferta.
-
-| Campo eliminado | Hit@1 | Hit@5 | Caída Hit@1 (pp) | Caída Hit@5 (pp) |
-| :---- | ----: | ----: | ----: | ----: |
-| Código Centro | 20/22 | 21/22 | 0,00 | 0,00 |
-| Codigo Estudio | 20/22 | 21/22 | 0,00 | 0,00 |
-| Denominación Centro | 14/22 | 16/22 | 27,27 | 22,73 |
-| Isla | 20/22 | 21/22 | 0,00 | 0,00 |
-| Municipio | 19/22 | 21/22 | 4,55 | 0,00 |
-| Nivel | 20/22 | 21/22 | 0,00 | 0,00 |
-| Familia | 20/22 | 21/22 | 0,00 | 0,00 |
-| Estudio | 11/22 | 20/22 | 40,91 | 4,55 |
-| Modalidad | 20/22 | 21/22 | 0,00 | 0,00 |
-| Curso Escolar | 20/22 | 21/22 | 0,00 | 0,00 |
-
-Estudio y Denominación Centro sostienen la mayor parte del rendimiento observado; Municipio aporta una consulta en Hit@1. Ningún campo retirado individualmente mejora las métricas en desarrollo. Decidimos conservar los diez campos, porque estas 22 consultas no permiten concluir que los campos sin caída sean prescindibles y el curso escolar, la modalidad y la ubicación son relevantes para orientar al usuario. No modificamos el candidato.
-
-Las filas 50–69 registran las 20 mediciones, con desviación bootstrap de 2.000 remuestreos, semilla 42 y tiempo compartido por las dos métricas de cada prueba. Las siete ablaciones anteriores (29–35) se conservan como análisis complementario de todo el corpus, no como sustituto de la ablación de oferta. Las 20 mediciones nuevas coinciden con la auditoría docente del 03/12/2026 a las 19:50.
-
-El gráfico `explicacion_modelo.png` muestra las caídas de ambas métricas. En `recuperacion_por_tipo.png` observamos 14 recuperaciones de oferta y 8 de fichas en Top-1, y 77 de oferta y 33 de fichas en Top-5 (110 posiciones recuperadas, no necesariamente documentos únicos).
-
-Ejecutamos las 26 celdas de V4 sin salidas de error. Las primeras 49 filas coinciden con V3 en métricas, desviaciones, hiperparámetros, responsables, semilla y huella del corpus; el registro definitivo contiene 69 filas. El 04/12/2026 ejecutamos también V4 en Windows desde un entorno virtual nuevo. Las 26 celdas no contienen salidas de error y las 69 filas coinciden con Colab en métricas, desviaciones, hiperparámetros, responsables, semilla y huella del corpus. El código de ambos cuadernos es idéntico. Windows registra Python 3.13.17, NumPy 2.4.6, Pandas 2.2.3 y scikit-learn 1.6.1. No disponemos de un listado completo de versiones instaladas. Las evidencias de Windows corresponden ahora a V4. No repetimos las ablaciones sobre test ni utilizamos la auditoría docente para elegir otra configuración.
-
-### Revisión con la rúbrica del Sprint 15 (histórico)
-
-**Revisado por:** Jukeiza  · **Fecha:** 03/12/2026
-
-Propuesta de actualización de la valoración original a partir de las nuevas evidencias.
-
-| Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
-| :---- | :---- | :---- |
-| Corrección técnica | 4 | Hemos comparado los modelos en la misma partición, realizado siete ablaciones complementarias y diez ablaciones de oferta con Hit@1 y Hit@5, calculado intervalos bootstrap y probado dos variantes de MiniLM con texto limpio. |
-| Reproducibilidad | 3 | Hemos ejecutado las 24 celdas de código en Colab y Windows sin errores registrados y comprobado que coinciden las métricas y desviaciones de las 49 filas, las huellas del corpus y las tres métricas de test. V4 añade 20 mediciones y reproduce las 69 filas en Colab y Windows, con 26 celdas sin salidas de error en ambos entornos. La prueba integral desde un clon limpio aún no se ha realizado. |
-| Análisis y comunicación al cliente | 4 | Hemos justificado la elección de BM25 considerando su rendimiento, coste y explicabilidad, contrastando nuestra hipótesis mediante ablaciones, bootstrap, limpieza del texto y el análisis de la caída en test. |
-| IA responsable | 3 | Hemos documentado el uso de IA como herramienta de apoyo, comprobado los resultados mediante ejecuciones reales y analizado las limitaciones del modelo.&nbsp; |
-
-**Lo primero que mejoraríamos:** reescribir las consultas de desarrollo con lenguaje natural, normalizar siglas y nombres de centros y evaluar respuestas con citas sobre preguntas nuevas reservadas.
-
+**Licencia del código:** MIT, según la documentación del equipo. Se aplica al código original; los datos, documentos y recursos de terceros conservan sus propias condiciones de uso.
 
 ## Documentación de cierre S16
 
@@ -476,21 +268,20 @@ Propuesta de actualización de la valoración original a partir de las nuevas ev
 - `sprint-16/docs/riesgos_eticos.md`: registro actualizado y condiciones de cierre.
 - `sprint-16/evidencias/reproducibilidad/verificacion_reproducibilidad.md`: acta confirmada por Eli y commit verificado.
 
-Rutas de destino previstas para los documentos aportados; comprobar su presencia en GitHub. No consta licencia específica acreditada del código o modelo.
+Los documentos de cierre están incorporados al repositorio en las rutas indicadas.
 
-## Revisión con la rúbrica
+## Verificación externa del docente (11/12/2026)
 
-**Revisado por:** ______ · **Fecha:** ______
+Revisión sobre el commit d1727f4, desde un clon limpio en Linux con Python 3.13.18. Veredicto: OK condicionado, muy cerca de OK.
+- Instalación sin errores y pip check sin incompatibilidades; 109 pruebas superadas en 12,7 s desde el demostrador y en 10,9 s desde la raíz.
+- Huellas SHA-256 del corpus y modelo correctas; Streamlit arranca y responde a la comprobación de salud; FastAPI responde correctamente a consultas, abstenciones y validación de longitud.
+- Notebook 04_evaluacion.ipynb ejecutado íntegramente (excepto la celda %pip, comentada); los tres CSV de salida coinciden byte a byte con los entregados.
+- Comprobación literal independiente de las 40 respuestas: 28 con dato y evidencias esperados y 12 abstenciones sin fuentes. Hit@5 28/28, Completa@5 27/28, citas 28/28 y abstención 12/12. Se confirma la congelación de V9 antes de crear el test definitivo.
 
-Sprint 16: propuesta provisional para que una persona distinta de quien escribió cada parte confirme el nivel y su evidencia. No constituye una revisión firmada.
+La revisión externa fue una comprobación literal de datos y evidencias, no una valoración pedagógica ni una prueba sobre el commit final de entrega.
 
-| Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
-| :---- | :---- | :---- |
-| Corrección técnica | 3 (provisional) | Evaluación de 40 consultas, métricas por subgrupo, mitigación medida en desarrollo, análisis de F11 y F22, intervalos bootstrap y 109 pruebas superadas; confirmar todos los requisitos del nivel. |
-| Reproducibilidad | 2 (provisional) | Dependencias fijadas, Python 3.13, clon limpio y corrección SHA-256 acreditados; acta confirmada por Eli; falta acreditar independencia respecto a la autoría del README, commits de todos y etiqueta. |
-| Análisis y comunicación al cliente | 3 (provisional) | Memoria y model card documentan métricas, incertidumbre, limitaciones y recomendaciones; PDF aportado (17 páginas físicas, incluidas portada, índice y referencias); confirmar criterio docente de extensión y revisión independiente. |
-| IA responsable | 1 (provisional) | Registro con medidas y evidencias, transparencia y clasificación preliminar; quedan riesgos altos abiertos y aceptación residual pendiente de confirmar. |
+## Documentación detallada
 
-**Lo primero que mejoraríamos:** actualizar la oferta, ampliar la evaluación externa y territorial, auditar privacidad y condiciones de reutilización antes de un despliegue real.
-
-**Cierre:** comprobar los nueve archivos del equipo y las cuatro autoevaluaciones, los commits de todos, la entrega confidencial al docente, la lista de congelación y la review y retro oral. Crear la etiqueta `v1.0-entrega` cuando esté todo validado. No se acredita todavía su creación.
+- [Sprint 14: datos y baseline](sprint-14/README.md)
+- [Sprint 15: experimentos y selección del modelo](sprint-15/README.md)
+- [Sprint 16: entrega final, evaluación y revisión con la rúbrica](sprint-16/README.md)
