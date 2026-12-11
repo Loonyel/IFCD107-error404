@@ -154,7 +154,7 @@ Detalle en `sprint-16/notebooks/04_evaluacion.ipynb`, `sprint-16/evidencias/metr
     └── presentacion_defensa.pdf, plantilla_storytelling.md
 ```
 
-La estructura de S16 refleja los archivos de la copia ZIP y la ubicación prevista de los tres documentos técnicos finales en `docs/`. El vídeo se enlaza en el README.
+La estructura de S16 refleja los archivos del repositorio, incluidos los tres documentos técnicos finales en `docs/`. El vídeo se enlaza en el README.
 
 *(Cada `sprint-NN/` lleva además una hoja `autoevaluacion_nombre.md` por persona. La coevaluación confidencial del anexo B **no se sube**: se entrega al docente.)*
 
