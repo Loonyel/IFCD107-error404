@@ -151,7 +151,7 @@ Detalle en `sprint-16/notebooks/04_evaluacion.ipynb`, `sprint-16/evidencias/metr
 │   └── notebooks/
 │       └── 04_evaluacion.ipynb
 └── sprint-17/                 # defensa
-    └── presentacion_defensa.pdf, plantilla_storytelling.md
+    └── presentacion_defensa.pdf, storytelling.md
 ```
 
 La estructura de S16 refleja los archivos del repositorio, incluidos los tres documentos técnicos finales en `docs/`. El vídeo se enlaza en el README.
