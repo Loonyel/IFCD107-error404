@@ -278,7 +278,7 @@ Revisión sobre el commit d1727f4, desde un clon limpio en Linux con Python 3.13
 - Notebook 04_evaluacion.ipynb ejecutado íntegramente (excepto la celda %pip, comentada); los tres CSV de salida coinciden byte a byte con los entregados.
 - Comprobación literal independiente de las 40 respuestas: 28 con dato y evidencias esperados y 12 abstenciones sin fuentes. Hit@5 28/28, Completa@5 27/28, citas 28/28 y abstención 12/12. Se confirma la congelación de V9 antes de crear el test definitivo.
 
-La revisión externa fue una comprobación literal de datos y evidencias, no una valoración pedagógica ni una prueba sobre el commit final de entrega.
+La revisión externa fue una comprobación literal de datos y evidencias.
 
 ## Documentación detallada
 
